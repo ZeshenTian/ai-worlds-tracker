@@ -109,6 +109,66 @@
     "published_at": null
   },
   {
+    "world_id": "world-b237a429490dd533568c1eaf",
+    "x_likes": 112,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "Microscopic Viruses",
+    "title_en": "Microscopic Viruses",
+    "author": "@exploraX_",
+    "author_en": "@exploraX_",
+    "theme_category": "nature_ecosystem",
+    "models_used": [
+      "GPT-6.2 Astra",
+      "Claude Opus 5.5"
+    ],
+    "models_used_en": [
+      "GPT-6.2 Astra",
+      "Claude Opus 5.5"
+    ],
+    "primary_model": "GPT-6.2 Astra",
+    "model_family": "GPT",
+    "model_families": [
+      "GPT",
+      "Claude"
+    ],
+    "tech_stack": [],
+    "tech_stack_en": [],
+    "generation_mode": "unknown",
+    "is_open_source": false,
+    "verified_playable": true,
+    "tier": "embed",
+    "embed_url": "https://moh4696.github.io/microscopic-viruses/?virus=influenza",
+    "external_demo_url": "https://moh4696.github.io/microscopic-viruses/?virus=influenza",
+    "repo_url": null,
+    "original_post_url": "https://x.com/exploraX_/status/2126237466911027700",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-b237a429490dd533568c1eaf.webp",
+    "summary_zh": "作者使用 GPT-6.2 Astra 在不到30分钟内构建了一个交互式3D病毒科普网页，用户可浏览十种人类病毒的3D模型，查看内部结构并了解其引发的疾病。",
+    "summary_en": "The author used GPT-6.2 Astra to build an interactive 3D explainer of microscopic viruses in less than 30 minutes, allowing users to explore ten human viruses in 3D, look inside each particle, and discover the illness it causes.",
+    "workflow_steps_zh": [
+      "Used GPT-6.2 Astra to generate the interactive 3D virus explainer based on a prompt and skill.",
+      "Deployed the generated project to GitHub Pages for public exploration."
+    ],
+    "workflow_steps_en": [
+      "Used GPT-6.2 Astra to generate the interactive 3D virus explainer based on a prompt and skill.",
+      "Deployed the generated project to GitHub Pages for public exploration."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "GPT-6.2 Astra built this interactive 3D explainer of microscopic viruses in less than 30 mins.",
+      "explore it here:",
+      "check the first comment for the prompt + skill used.",
+      "Explore ten human viruses in 3D. Look inside each particle and discover the illness it causes.",
+      "Use Cutaway to switch between the surface and interior. Drag to orbit, or focus the drawing and use the arrow keys. Use + and − to zoom.",
+      "i built this interactive 3D explainer of how a car engine works using Claude Opus 5.5."
+    ],
+    "published_at": "2026-11-27T08:51:30+00:00",
+    "feed_added_on": "2026-11-28"
+  },
+  {
     "world_id": "world-74153cb41a68279003c42645",
     "x_likes": 120,
     "github_stars": null,
@@ -1856,7 +1916,7 @@
   {
     "world_id": "world-f93d3e356f7e05a92902ac46",
     "x_likes": 0,
-    "github_stars": 125,
+    "github_stars": 126,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "SUBLEVEL 07",
@@ -1961,66 +2021,6 @@
       "click to lock mouse, Esc to release"
     ],
     "published_at": "2026-11-27T13:59:27+00:00",
-    "feed_added_on": "2026-11-28"
-  },
-  {
-    "world_id": "world-b237a429490dd533568c1eaf",
-    "x_likes": 112,
-    "github_stars": null,
-    "model_era": "frontier",
-    "work_type": "interactive_world",
-    "title": "Microscopic Viruses",
-    "title_en": "Microscopic Viruses",
-    "author": "@exploraX_",
-    "author_en": "@exploraX_",
-    "theme_category": "nature_ecosystem",
-    "models_used": [
-      "GPT-6.2 Astra",
-      "Claude Opus 5.5"
-    ],
-    "models_used_en": [
-      "GPT-6.2 Astra",
-      "Claude Opus 5.5"
-    ],
-    "primary_model": "GPT-6.2 Astra",
-    "model_family": "GPT",
-    "model_families": [
-      "GPT",
-      "Claude"
-    ],
-    "tech_stack": [],
-    "tech_stack_en": [],
-    "generation_mode": "unknown",
-    "is_open_source": false,
-    "verified_playable": false,
-    "tier": "embed",
-    "embed_url": "https://moh4696.github.io/microscopic-viruses/?virus=influenza",
-    "external_demo_url": "https://moh4696.github.io/microscopic-viruses/?virus=influenza",
-    "repo_url": null,
-    "original_post_url": "https://x.com/exploraX_/status/2126237466911027700",
-    "preview_video_url": null,
-    "thumbnail_url": "/thumbnails/world-b237a429490dd533568c1eaf-x.webp",
-    "summary_zh": "作者使用 GPT-6.2 Astra 在不到30分钟内构建了一个交互式3D病毒科普网页，用户可浏览十种人类病毒的3D模型，查看内部结构并了解其引发的疾病。",
-    "summary_en": "The author used GPT-6.2 Astra to build an interactive 3D explainer of microscopic viruses in less than 30 minutes, allowing users to explore ten human viruses in 3D, look inside each particle, and discover the illness it causes.",
-    "workflow_steps_zh": [
-      "Used GPT-6.2 Astra to generate the interactive 3D virus explainer based on a prompt and skill.",
-      "Deployed the generated project to GitHub Pages for public exploration."
-    ],
-    "workflow_steps_en": [
-      "Used GPT-6.2 Astra to generate the interactive 3D virus explainer based on a prompt and skill.",
-      "Deployed the generated project to GitHub Pages for public exploration."
-    ],
-    "skills_zh": [],
-    "skills_en": [],
-    "evidence_quotes": [
-      "GPT-6.2 Astra built this interactive 3D explainer of microscopic viruses in less than 30 mins.",
-      "explore it here:",
-      "check the first comment for the prompt + skill used.",
-      "Explore ten human viruses in 3D. Look inside each particle and discover the illness it causes.",
-      "Use Cutaway to switch between the surface and interior. Drag to orbit, or focus the drawing and use the arrow keys. Use + and − to zoom.",
-      "i built this interactive 3D explainer of how a car engine works using Claude Opus 5.5."
-    ],
-    "published_at": "2026-11-27T08:51:30+00:00",
     "feed_added_on": "2026-11-28"
   },
   {
@@ -4208,7 +4208,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2368,
-    "github_stars": 263,
+    "github_stars": 270,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
