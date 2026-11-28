@@ -11,7 +11,7 @@
     "name": "rolldown-runtime"
   },
   "app/not-found.tsx": {
-    "file": "_next/static/chunks/not-found-h8zczmp7.js",
+    "file": "_next/static/chunks/not-found-C2XaLjWn.js",
     "name": "not-found",
     "src": "app/not-found.tsx",
     "isDynamicEntry": true,
@@ -21,7 +21,7 @@
     ]
   },
   "components/atlas-shell.tsx": {
-    "file": "_next/static/chunks/atlas-shell-5oP6Guqo.js",
+    "file": "_next/static/chunks/atlas-shell-CVDdPsKy.js",
     "name": "atlas-shell",
     "src": "components/atlas-shell.tsx",
     "isDynamicEntry": true,
@@ -31,7 +31,7 @@
     ]
   },
   "components/world-catalog.tsx": {
-    "file": "_next/static/chunks/world-catalog-YrFTc3BW.js",
+    "file": "_next/static/chunks/world-catalog-CAbfVKuI.js",
     "name": "world-catalog",
     "src": "components/world-catalog.tsx",
     "isDynamicEntry": true,
@@ -42,7 +42,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js": {
-    "file": "_next/static/chunks/app-route-prefetch-policy-CFBzUoT3.js",
+    "file": "_next/static/chunks/app-route-prefetch-policy-CJkZMWeU.js",
     "name": "app-route-prefetch-policy",
     "src": "node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js",
     "isDynamicEntry": true,
@@ -51,7 +51,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-04I1fxoI.js",
+    "file": "_next/static/chunks/layout-segment-context-0V4NoYfn.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -72,7 +72,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-DyHnhLTT.js",
+    "file": "_next/static/chunks/index-mDLvX2IM.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
