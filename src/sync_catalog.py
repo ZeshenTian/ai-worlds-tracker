@@ -149,9 +149,12 @@ def sync(pipeline, platform: Path):
         groups = remaining
         if not mock:
             groups.sort(key=lambda g: g.original.post.tweet_id not in pending)
+            gate_deferred = set()
             groups = qualify(groups, root, config=config, model=os.getenv("GATE_MODEL","auto"),
-                             limit=int(os.getenv("ATLAS_GATE_LIMIT", "300")), deferred=deferred,
+                             limit=int(os.getenv("ATLAS_GATE_LIMIT", "300")), deferred=gate_deferred,
                              declined=declined)
+            deferred.difference_update(declined)
+            deferred.update(gate_deferred)
             groups = rank_groups(groups, attempts, frontier_only=frontier_only, signals=signals)
             if minimum and not mock and repair.exists():
                 groups.sort(key=lambda g:g.original.post.tweet_id not in recovered)
@@ -212,6 +215,7 @@ def sync(pipeline, platform: Path):
                             deferred.add(identifier)
                         else:
                             pending.discard(identifier)
+                            deferred.discard(identifier)
                             prepared.append(case)
                 if prepared:
                     rows = merge_prepared_cases(prepared, rows, root)

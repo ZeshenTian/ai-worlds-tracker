@@ -562,11 +562,20 @@ def test_incremental_reports_partial_collection(tmp_path, monkeypatch):
     monkeypatch.setattr(x, "discover_queries", lambda _: {"broad": ["first", "second"]})
     monkeypatch.setattr(x, "thread_queries", lambda *_: [])
 
+    observed = []
+    unavailable = True
+
     def search(_ledger, query, *_):
-        if query.startswith("second"):
+        source = query.split()[0]
+        observed.append(source)
+        if source == "second" and unavailable:
             raise ValueError("provider unavailable")
         return []
 
     monkeypatch.setattr(x, "search", search)
     ledger = x.RunLedger(tmp_path, None, daily=True)
-    assert x.incremental(ledger, {}, date(2026, 11, 29), 20) is False
+    window = "2026-11-29T06:17"
+    assert x.incremental(ledger, {}, date(2026, 11, 29), 20, window=window) is False
+    unavailable = False
+    assert x.incremental(ledger, {}, date(2026, 11, 29), 20, window=window) is True
+    assert observed == ["first", "second", "second"]

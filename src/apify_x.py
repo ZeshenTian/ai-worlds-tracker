@@ -333,6 +333,7 @@ class RunLedger:
                 incomplete=incomplete,
                 charged_events=run.get("chargedEventCounts"),
                 usage_usd=run.get("usageTotalUsd"),
+                fetched_at=datetime.now(UTC).isoformat(),
             )
             write_json(self.path, book)
         if any(
@@ -1229,12 +1230,22 @@ def incremental(ledger, config, anchor, page_size, *, window=None, force_window=
 
 
 def recover_incremental_evidence(ledger):
-    """Rehydrate recent X evidence through dataset reads, without starting actors."""
+    """Rehydrate evidence that might not have made it into a committed catalog."""
     cutoff = (datetime.now(UTC).date() - timedelta(days=7)).isoformat()
     if not ledger.path.exists():
         return
-    for run in read_json(ledger.path).values():
-        if not run.get("period") or run["period"] < cutoff or not run.get("items"):
+    from .sync_checkpoint import Checkpoint
+
+    completed = max((record.get("titles_completed_at", "")
+                     for record in Checkpoint(ledger.root).windows().values()), default="")
+    runs = sorted(read_json(ledger.path).values(),
+                  key=lambda run: (run.get("period") or "", run.get("fetched_at") or ""))
+    for run in runs:
+        if not run.get("period") or not run.get("items"):
+            continue
+        if not run.get("fetched_at") and run["period"] < cutoff:
+            continue
+        if completed and run.get("fetched_at", "") < completed:
             continue
         run_id = run["id"]
         recovered = ledger.root / "raw/apify/recovered" / run_id
@@ -1654,6 +1665,7 @@ def main():
     parser.add_argument("--author-provenance", type=Path, default=Path("research/expansion/frontier_phase2_author_provenance.json"))
     parser.add_argument("--budget-usd", type=Decimal)
     parser.add_argument("--page-size", type=int, default=100)
+    parser.add_argument("--deadline-seconds", type=int, default=360)
     parser.add_argument("--sync-window")
     parser.add_argument("--force-window", action="store_true")
     parser.add_argument("--checkpoint", action="store_true")
@@ -1666,6 +1678,8 @@ def main():
     args = parser.parse_args()
     if args.page_size < 1 or args.page_size > 500:
         parser.error("--page-size must be 1–500")
+    if args.deadline_seconds < 1:
+        parser.error("--deadline-seconds must be positive")
     token = api_token()
     config = yaml.safe_load(args.config.read_text())
     catalogs = args.config.parent / "catalogs.yaml"
@@ -1702,7 +1716,7 @@ def main():
             if args.recover_only:
                 recover_incremental_evidence(ledger)
                 return
-            ledger.deadline = time.monotonic() + 360
+            ledger.deadline = time.monotonic() + args.deadline_seconds
             try:
                 complete = incremental(ledger, config, args.date, args.page_size,
                                        window=args.sync_window, force_window=args.force_window)

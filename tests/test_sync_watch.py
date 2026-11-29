@@ -21,6 +21,7 @@ def test_morning_alert_requires_every_stage_and_uses_actual_completion_time():
     assert assess({window: record}, now)[1] == "incomplete"
     assert assess({window: record | {"x": "success"}}, now)[1] == "on-time"
     assert assess({window: record | {"x": "success", "published_at": "2026-11-29T08:01:00+08:00"}}, now)[1] == "late"
+    assert assess({window: record | {"completed_at": "2026-11-29T07:55:00+08:00"}}, now)[1] == "on-time"
 
 
 def test_backup_watch_uses_existing_alert(monkeypatch):

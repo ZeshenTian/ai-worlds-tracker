@@ -52,7 +52,7 @@ class Checkpoint:
         self.state.mkdir(parents=True, exist_ok=True)
         head = ""
         if git("ls-remote", "origin", REF).strip():
-            git("fetch", "--no-tags", "origin", REF)
+            git("fetch", "--no-tags", "--depth=1", "origin", REF)
             head = git("rev-parse", "FETCH_HEAD").decode().strip()
             for name in FILES:
                 if git("ls-tree", head, "--", name):
@@ -74,7 +74,7 @@ class Checkpoint:
                     # Request hashes, caps and provider IDs are sufficient for
                     # recovery. Keep request bodies and error details off Git.
                     fields = {"period", "id", "dataset", "maximum_usd", "status",
-                              "usage_usd", "items", "incomplete", "refused_at"}
+                              "usage_usd", "items", "incomplete", "refused_at", "fetched_at"}
                     rows = {key: {k: v for k, v in entry.items() if k in fields}
                             for key, entry in read_json(path).items() if entry.get("period")}
                     path = Path(directory) / name
@@ -110,6 +110,10 @@ class Checkpoint:
         elif status == "success":
             completed["published_revision"] = git("rev-parse", "HEAD").decode().strip()
             completed["published_at"] = datetime.now(UTC).isoformat()
+            if not any(plan(completed).values()):
+                completed.setdefault("completed_at", completed["published_at"])
+        if stage == "titles" and status == "success":
+            completed["titles_completed_at"] = datetime.now(UTC).isoformat()
         write_json(self.state / "windows.json", dict(sorted(windows.items())[-16:]))
         self.save()
 

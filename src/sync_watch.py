@@ -19,9 +19,12 @@ def assess(windows, now):
         return day, "before-deadline", record
     if not record:
         return day, "missing", record
-    if any(plan(record).values()) or not record.get("published_at"):
+    finished = record.get("completed_at")
+    if not finished and not any(plan(record).values()):
+        finished = record.get("published_at")
+    if not finished:
         return day, "incomplete", record
-    published = datetime.fromisoformat(record["published_at"])
+    published = datetime.fromisoformat(finished)
     return day, "on-time" if published <= deadline else "late", record
 
 

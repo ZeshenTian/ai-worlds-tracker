@@ -68,7 +68,7 @@ jobs:
         id: x
         if: steps.plan.outputs.x == 'true'
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 25
         env:
           WINDOW: ${{ steps.plan.outputs.window }}
           APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
@@ -77,7 +77,7 @@ jobs:
           uv run python -m src.sync_checkpoint mark "$WINDOW" x pending
           args=()
           if [[ "$FORCE_SYNC" == true ]]; then args+=(--force-window); fi
-          uv run python -m src.apify_x --mode incremental --actor kaito --page-size 20 --budget-usd "$APIFY_SYNC_BUDGET" --sync-window "$WINDOW" --checkpoint "${args[@]}"
+          uv run python -m src.apify_x --mode incremental --actor kaito --page-size 20 --budget-usd "$APIFY_SYNC_BUDGET" --sync-window "$WINDOW" --checkpoint --deadline-seconds 1320 "${args[@]}"
       - name: Record X collection
         if: "!cancelled() && steps.plan.outputs.x == 'true'"
         env:
