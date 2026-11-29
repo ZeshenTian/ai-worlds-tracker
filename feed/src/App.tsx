@@ -26,18 +26,11 @@ export function App() {
         const snapshot = await response.text();
         if (controller.signal.aborted || snapshot === loaded) return;
         const list: FeedItem[] = JSON.parse(snapshot);
-        const today = new Date().toLocaleDateString("sv-SE", {
-          timeZone: "Asia/Shanghai",
-        });
         const clean = list.filter(
           (w) =>
             w.model_era === "frontier" &&
             ["mirror", "embed"].includes(w.tier) &&
             w.embed_url,
-        );
-        clean.sort(
-          (a, b) =>
-            Number(b.feed_added_on === today) - Number(a.feed_added_on === today),
         );
         index(
           Math.max(
