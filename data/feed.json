@@ -3071,7 +3071,7 @@
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "分液ロートによる液液抽出3Dシミュレーション",
-    "title_en": "This is a 3D simulation interactive world of liquid-liquid extraction operable via browser and mobile",
+    "title_en": "Separatory Funnel Simulation",
     "author": "@Rucyinthefire",
     "author_en": "@Rucyinthefire",
     "theme_category": "physics_sim",
