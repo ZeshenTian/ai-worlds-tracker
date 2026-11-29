@@ -107,6 +107,8 @@ class Checkpoint:
             completed.pop("titles", None)
         if stage != "publish":
             completed.pop("publish", None)
+        elif status == "success":
+            completed["published_revision"] = git("rev-parse", "HEAD").decode().strip()
         write_json(self.state / "windows.json", dict(sorted(windows.items())[-16:]))
         self.save()
 
@@ -138,9 +140,13 @@ def main():
             raise SystemExit(1)
     else:
         window = sync_window(datetime.fromisoformat(args.clock))
-        decisions = plan(checkpoint.windows().get(window, {}), args.force)
+        windows = checkpoint.windows()
+        decisions = plan(windows.get(window, {}), args.force)
+        previous = next((item["published_revision"] for _, item in sorted(windows.items(), reverse=True)
+                         if item.get("published_revision")), "")
         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
             print(f"window={window}", file=out)
+            print(f"previous={previous}", file=out)
             for stage, needed in decisions.items():
                 print(f"{stage}={str(needed).lower()}", file=out)
 

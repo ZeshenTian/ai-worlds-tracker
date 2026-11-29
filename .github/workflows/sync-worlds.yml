@@ -163,7 +163,11 @@ jobs:
         if: steps.plan.outputs.publish == 'true'
         env:
           VITE_ATLAS_URL: ${{ vars.VITE_ATLAS_URL }}
-      - name: Record published snapshot
+      - uses: ./.github/actions/verify-release
+        if: steps.plan.outputs.publish == 'true'
+        with:
+          previous: ${{ steps.plan.outputs.previous }}
+      - name: Record verified public snapshot
         if: steps.plan.outputs.publish == 'true'
         env:
           WINDOW: ${{ steps.plan.outputs.window }}

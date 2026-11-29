@@ -31,6 +31,7 @@ export function Shell({
   useEffect(() => {
     const controller = new AbortController();
     let checking = false;
+    const loadedVersion = document.querySelector<HTMLMetaElement>('meta[name="atlas-release"]')?.content;
     async function checkRelease() {
       if (document.hidden || checking) return;
       checking = true;
@@ -40,9 +41,15 @@ export function Shell({
         });
         if (!response.ok) return;
         const release = await response.json();
-        if (release.format === 1 && Date.parse(release.catalogUpdatedAt) > Date.parse(meta.last_updated_at)
-            && sessionStorage.getItem("atlas:refresh") !== release.catalogUpdatedAt) {
-          sessionStorage.setItem("atlas:refresh", release.catalogUpdatedAt);
+        const current = Date.parse(meta.last_updated_at);
+        const incoming = Date.parse(release.catalogUpdatedAt);
+        const versionChanged = typeof release.version === "string" && /^[a-f0-9]{64}$/.test(release.version)
+          && loadedVersion && release.version !== loadedVersion;
+        if (release.format === 1 && (incoming > current || (incoming === current && versionChanged))) {
+          const target = release.version || release.catalogUpdatedAt;
+          const [lastTarget, lastTime] = (sessionStorage.getItem("atlas:refresh-version") ?? "").split("|");
+          if (lastTarget === target && Date.now() - Number(lastTime) < 15_000) return;
+          sessionStorage.setItem("atlas:refresh-version", target + "|" + Date.now());
           location.reload();
         }
       } catch {
@@ -54,11 +61,13 @@ export function Shell({
     const timer = window.setInterval(checkRelease, 300_000);
     document.addEventListener("visibilitychange", checkRelease);
     window.addEventListener("pageshow", checkRelease);
+    window.addEventListener("focus", checkRelease);
     return () => {
       controller.abort();
       clearInterval(timer);
       document.removeEventListener("visibilitychange", checkRelease);
       window.removeEventListener("pageshow", checkRelease);
+      window.removeEventListener("focus", checkRelease);
     };
   }, []);
   return (

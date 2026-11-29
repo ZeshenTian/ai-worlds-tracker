@@ -34,6 +34,8 @@ export async function catalogRelease(request: Request): Promise<Response | undef
   let file: string;
   if (path === "" || path === "trends" || /^worlds\/world-[a-z0-9_-]+$/.test(path)) {
     file = path ? path + "/index.html" : "index.html";
+  } else if (path === "atlas-release.json") {
+    file = path;
   } else if (/^(?:_next\/static|thumbnails|images|share)\/[a-zA-Z0-9_./-]+$/.test(path) && !path.includes("..")) {
     file = path;
   } else return;

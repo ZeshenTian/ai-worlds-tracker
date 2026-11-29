@@ -1,0 +1,29 @@
+name: Verify public release
+description: Wait for both public domains and check the exact built snapshot in headless Chromium
+inputs:
+  previous:
+    description: Previously verified source revision for checking changed English titles
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v6
+    - shell: bash
+      run: |
+        uv sync --frozen --python 3.11
+        uv run playwright install --with-deps chromium
+    - shell: bash
+      env:
+        PREVIOUS: ${{ inputs.previous }}
+      run: |
+        args=()
+        if [[ -n "$PREVIOUS" && ! "$PREVIOUS" =~ ^0+$ ]]; then
+          if ! git cat-file -e "$PREVIOUS^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$PREVIOUS"
+          fi
+          args+=(--previous "$PREVIOUS")
+        fi
+        uv run python platform/scripts/verify-daily-release.py \
+          https://explore.worldfeed.space/ --feed-url https://worldfeed.space/ \
+          --revision "$(git rev-parse HEAD)" --wait 600 "${args[@]}"
