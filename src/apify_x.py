@@ -58,6 +58,11 @@ class RunLedger:
         if not 0 < self.budget <= ceiling:
             raise ValueError(f"Budget must be greater than zero and at most US${ceiling}")
         self.path = root / "state/apify_x" / ("phase2_ledger.json" if recovery else "frontier_ledger.json" if frontier else "ledger.json")
+        self.checkpoint = None
+
+    def save_checkpoint(self):
+        if self.checkpoint:
+            self.checkpoint.save()
 
     def get(self, url, **options):
         # Polling and dataset reads are safe to repeat after a transport interruption.
@@ -152,7 +157,7 @@ class RunLedger:
             if (
                 entry
                 and entry.get("status") == "REFUSED"
-                and "concurrent Actor runs" in entry.get("reason", "")
+                and (self.daily or "concurrent Actor runs" in entry.get("reason", ""))
                 and time.time() - entry.get("refused_at", 0) >= 20
             ):
                 entry = None
@@ -167,6 +172,11 @@ class RunLedger:
                         else entry.get("period") is None
                     )
                 ]
+                summary = self.root / "state/sync_spend.json"
+                if self.daily and summary.exists():
+                    recorded = read_json(summary).get(day, {})
+                    if recorded.get("runs", 0) > sum(bool(run.get("id")) for run in reservations):
+                        raise ValueError("Unreconciled daily Apify spend; holding new runs until the UTC budget resets")
                 # An active run retains its full provider-enforced cap. For a
                 # completed frontier run keep the larger of its final receipt
                 # and the public maximum price for its confirmed billed events.
@@ -241,6 +251,7 @@ class RunLedger:
                 }
                 book[request_key] = entry
                 write_json(self.path, book)
+                self.save_checkpoint()
                 response = self.client.post(
                     f"{BASE}/acts/{self.actor}/runs",
                     # Bound a stalled primary on the one-off sweep so the fallback
@@ -268,6 +279,7 @@ class RunLedger:
                     id=run["id"], status=run["status"], dataset=run["defaultDatasetId"]
                 )
                 write_json(self.path, book)
+                self.save_checkpoint()
             if not entry.get("id"):
                 raise ValueError(
                     f"Existing {entry['status']} attempt for {label}: {entry.get('reason', 'remote run ID unknown')}"
@@ -321,6 +333,7 @@ class RunLedger:
                 incomplete=incomplete,
                 charged_events=run.get("chargedEventCounts"),
                 usage_usd=run.get("usageTotalUsd"),
+                fetched_at=datetime.now(UTC).isoformat(),
             )
             write_json(self.path, book)
         if any(
@@ -1108,7 +1121,7 @@ def retry_gaps(ledger, config, since, anchor, audit_path, provenance_path):
     )
 
 
-def incremental(ledger, config, anchor, page_size):
+def incremental(ledger, config, anchor, page_size, *, window=None, force_window=False):
     """Advance one page per query, rotating fairly even across interrupted CI jobs."""
     path = ledger.root / "state/apify_x/cursors.json"
     channels = discover_queries(config)
@@ -1124,17 +1137,24 @@ def incremental(ledger, config, anchor, page_size):
     with run_lock(path.parent / "incremental"):
         state = read_json(path) if path.exists() else {}
         queries = state.setdefault("queries", {})
+        if force_window:
+            for cursor in queries.values():
+                if cursor.get("completed_window") == window:
+                    cursor.pop("completed_window", None)
         # Last-attempt time is saved before network I/O, so one expensive query
         # cannot monopolize every short scheduled invocation.
         ordered = sorted(
             staggered,
             key=lambda pair: queries.get(digest(pair[1]), {}).get("attempted_at", ""),
         )
+        complete = True
         for source, query in ordered:
             if ledger.deadline and time.monotonic() >= ledger.deadline:
-                break
+                return False
             key = digest(query)
             cursor = queries.setdefault(key, {})
+            if window and cursor.get("completed_window") == window:
+                continue
             now = datetime.now(UTC)
             if "upper" not in cursor:
                 if anchor < now.date():
@@ -1152,6 +1172,7 @@ def incremental(ledger, config, anchor, page_size):
                     - timedelta(days=1)
                 ).isoformat()
                 cursor["candidate_high"] = cursor.get("since_id", "0")
+                cursor["window"] = window
             cursor["attempted_at"] = now.isoformat()
             write_json(path, state)
             lower = (
@@ -1169,15 +1190,17 @@ def incremental(ledger, config, anchor, page_size):
                     page_size,
                 )
             except TimeoutError:
-                return
+                return False
             except (httpx.HTTPError, ValueError) as exc:
+                complete = False
                 cursor["error"] = str(exc)
                 if str(exc).startswith("Partial Apify run"):
                     # Only retry a known terminal/partial run; ambiguous starts are never
                     # reissued. Keep both ID bounds until a complete page is durable.
                     cursor["retry"] = cursor.get("retry", 0) + 1
                 write_json(path, state)
-                if "hard budget reached" in str(exc):
+                print(f"{source} query {key[:12]} pending: {exc}", flush=True)
+                if str(exc).startswith(("Apify hard budget reached", "Unreconciled daily Apify spend")):
                     break
                 continue
             ids = [int(row["id"]) for row in items if row.get("id")]
@@ -1185,6 +1208,7 @@ def incremental(ledger, config, anchor, page_size):
                 i > int(upper) or i <= int(cursor.get("since_id") or 0) for i in ids
             ):
                 cursor["error"] = "Upstream returned records outside the cursor bounds"
+                complete = False
             else:
                 cursor.pop("error", None)
                 high = max([int(cursor["candidate_high"]), *ids])
@@ -1194,9 +1218,52 @@ def incremental(ledger, config, anchor, page_size):
                         "through": anchor.isoformat(),
                         "attempted_at": cursor["attempted_at"],
                     }
+                    if window and cursor.get("window") == window:
+                        queries[key]["completed_window"] = window
+                    elif window:
+                        complete = False
                 else:
                     cursor.update(candidate_high=str(high), max_id=str(min(ids) - 1))
+                    complete = False
             write_json(path, state)
+        return complete
+
+
+def recover_incremental_evidence(ledger):
+    """Rehydrate evidence that might not have made it into a committed catalog."""
+    cutoff = (datetime.now(UTC).date() - timedelta(days=7)).isoformat()
+    if not ledger.path.exists():
+        return
+    from .sync_checkpoint import Checkpoint
+
+    completed = max((record.get("titles_completed_at", "")
+                     for record in Checkpoint(ledger.root).windows().values()), default="")
+    runs = sorted(read_json(ledger.path).values(),
+                  key=lambda run: (run.get("period") or "", run.get("fetched_at") or ""))
+    for run in runs:
+        if not run.get("period") or not run.get("items"):
+            continue
+        if not run.get("fetched_at") and run["period"] < cutoff:
+            continue
+        if completed and run.get("fetched_at", "") < completed:
+            continue
+        run_id = run["id"]
+        recovered = ledger.root / "raw/apify/recovered" / run_id
+        if recovered.exists():
+            continue
+        path = ledger.root / "raw/apify" / f"{run_id}.json"
+        if path.exists():
+            items = read_json(path)
+        else:
+            response = ledger.get(f"{BASE}/datasets/{run['dataset']}/items",
+                                  params={"format": "json", "clean": "true", "limit": run["items"]})
+            response.raise_for_status()
+            items = response.json()
+        if not isinstance(items, list) or len(items) < run["items"]:
+            raise ValueError(f"Missing rows in recovered Apify dataset {run_id}")
+        persist(items, ledger.root)
+        recovered.parent.mkdir(parents=True, exist_ok=True)
+        recovered.touch()
 
 
 def coverage_report(ledger, *, audit_output=None, config=None):
@@ -1598,6 +1665,11 @@ def main():
     parser.add_argument("--author-provenance", type=Path, default=Path("research/expansion/frontier_phase2_author_provenance.json"))
     parser.add_argument("--budget-usd", type=Decimal)
     parser.add_argument("--page-size", type=int, default=100)
+    parser.add_argument("--deadline-seconds", type=int, default=360)
+    parser.add_argument("--sync-window")
+    parser.add_argument("--force-window", action="store_true")
+    parser.add_argument("--checkpoint", action="store_true")
+    parser.add_argument("--recover-only", action="store_true")
     parser.add_argument(
         "--audit-output",
         type=Path,
@@ -1606,6 +1678,8 @@ def main():
     args = parser.parse_args()
     if args.page_size < 1 or args.page_size > 500:
         parser.error("--page-size must be 1–500")
+    if args.deadline_seconds < 1:
+        parser.error("--deadline-seconds must be positive")
     token = api_token()
     config = yaml.safe_load(args.config.read_text())
     catalogs = args.config.parent / "catalogs.yaml"
@@ -1636,8 +1710,20 @@ def main():
         elif args.mode == "history":
             history(ledger, config, args.date)
         elif args.mode == "incremental":
-            ledger.deadline = time.monotonic() + 360
-            incremental(ledger, config, args.date, args.page_size)
+            if args.checkpoint:
+                from .sync_checkpoint import Checkpoint
+                ledger.checkpoint = Checkpoint(args.data_dir)
+            if args.recover_only:
+                recover_incremental_evidence(ledger)
+                return
+            ledger.deadline = time.monotonic() + args.deadline_seconds
+            try:
+                complete = incremental(ledger, config, args.date, args.page_size,
+                                       window=args.sync_window, force_window=args.force_window)
+            finally:
+                ledger.save_checkpoint()
+            if not complete:
+                raise SystemExit("X collection is incomplete; saved progress for the next sync")
         elif args.mode == "thread-roots":
             hydrate_thread_roots(ledger)
         elif args.mode == "threads":

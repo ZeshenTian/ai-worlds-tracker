@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Swipe through **hundreds of playable AI-generated 3D worlds** full-screen in your browser — backed by a daily-updated open catalog tracking the entire frontier AI 3D scene (**1,672** worlds and growing).
+Swipe through **hundreds of playable AI-generated 3D worlds** full-screen in your browser — backed by a daily-updated open catalog tracking the entire frontier AI 3D scene.
 
 **[▶ Launch WorldFeed (Live 3D Feed)](https://worldfeed.space/)** · **[WorldFeed Explore (Full Catalog)](https://explore.worldfeed.space/)** · **[Trends Report](reports/frontier_trends_report.md)** · **[Public Dataset (JSON)](data/exports/ai_worlds.json)**
 
@@ -12,10 +12,10 @@ Swipe through **hundreds of playable AI-generated 3D worlds** full-screen in you
 
 ## Two Ways to Browse, One Pipeline
 
-| Mode | What it does | Live Snapshot |
+| Mode | What it does | Snapshot dated 2026-11-29 (Beijing time) |
 |---|---|---|
-| **[WorldFeed](https://worldfeed.space/)** (`feed/`) | Full-screen, zero-overlay live 3D feed. Every swipe mounts a real interactive browser world immediately. Use `↑`/`↓` or top-bar scroll to switch, `L` to like, `G` for the creator's original site, and `O` for the source post. | **223** directly playable worlds (2 licensed same-origin mirrors + 221 live embeds) |
-| **[WorldFeed Explore](https://explore.worldfeed.space/)** (`platform/`) | Fast, full-width static gallery with instant search and filters by Playable / Video Demos, Model (`Claude`, `GPT`, `Gemini`, `Other`), Theme, and Tech Stack. Playable entries jump straight into WorldFeed while preserving original creator links. | **1,672** frontier worlds (**331** live demos · **1,341** video/coded-3D showcases · 98.4% with cover art) |
+| **[WorldFeed](https://worldfeed.space/)** (`feed/`) | Full-screen, zero-overlay live 3D feed. Every swipe mounts a real interactive browser world immediately. Use `↑`/`↓` or top-bar scroll to switch, `L` to like, `G` for the creator's original site, and `O` for the source post. | **226** directly playable worlds (2 licensed same-origin mirrors + 224 live embeds) |
+| **[WorldFeed Explore](https://explore.worldfeed.space/)** (`platform/`) | Fast, full-width static gallery with instant search and filters by Playable / Video Demos, Model (`Claude`, `GPT`, `Gemini`, `Other`), Theme, and Tech Stack. Playable entries jump straight into WorldFeed while preserving original creator links. | **1,721** frontier worlds (**334** with demo links · **1,387** video or coded-3D showcases) |
 
 ![WorldFeed Explore catalog preview](reports/live/atlas-grid-desktop.png)
 
@@ -23,12 +23,12 @@ Swipe through **hundreds of playable AI-generated 3D worlds** full-screen in you
 
 ## Scope & Data Quality
 
-- **Frontier Models Only (Frontend)**: Tracks interactive 3D worlds and AI-coded 3D scenes built with frontier releases (`Claude Fable 5.2+`, `Claude Opus 5.5/5.6+`, `GPT-6.2 Astra/Sol+`, `Gemini 4 Neon/Carbon/Hydrogen/Argon+`). Legacy archive entries (559 worlds) remain preserved in `data/processed/cases.jsonl` and `data/exports/ai_worlds.json`.
+- **Frontier Models Only (Frontend)**: Tracks interactive 3D worlds and AI-coded 3D scenes built with frontier releases (`Claude Fable 5.2+`, `Claude Opus 5.5/5.6+`, `GPT-6.2 Astra/Sol+`, `Gemini 4 Neon/Carbon/Hydrogen/Argon+`). Legacy archive entries remain available in `data/processed/cases.jsonl` and `data/exports/ai_worlds.json`.
 - **Clean Filtering**: Excludes 2D-only games, repo/tool listicles, sponsored/PR promos, diffusion-only video clips, and secondary aggregator reposts.
 - **Verified Recall & Precision**: Evaluated against two held-out blind benchmarks with zero seed leakage:
   - [V1 Holdout](reports/golden_eval_v1.md): **90.9%** core recall (`10/11`), **0%** negative leakage, **0%** aggregator misattribution.
   - [V2 Independent External Holdout](reports/golden_eval_v2.md): **88.9%** core recall (`8/9`), **0%** negative leakage.
-- **Automated Daily Sync**: Runs incrementally via [`.github/workflows/sync-worlds.yml`](.github/workflows/sync-worlds.yml) to discover new X posts, verify creator attribution, refresh GitHub stars & embed probes, regenerate [`reports/frontier_trends_report.md`](reports/frontier_trends_report.md), and publish static snapshots.
+- **Automated Daily Sync**: Runs incrementally via [`.github/workflows/sync-worlds.yml`](.github/workflows/sync-worlds.yml) to discover new X posts, verify creator attribution, refresh GitHub stars & embed probes, regenerate [`reports/frontier_trends_report.md`](reports/frontier_trends_report.md), and verify publication on both public domains. The [morning watch](.github/workflows/watch-morning-sync.yml) opens one GitHub issue for the day when the 08:00 Beijing time deadline is missed.
 
 ---
 

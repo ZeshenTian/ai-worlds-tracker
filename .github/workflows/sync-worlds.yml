@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: '即使本时段已发布，也重新同步'
+        description: '重新执行本时段的所有阶段'
         type: boolean
         default: false
   schedule:
@@ -17,56 +17,12 @@ concurrency:
   group: worlds-catalog
   cancel-in-progress: false
 jobs:
-  freshness:
-    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_SCHEDULED_SYNC == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      actions: read
-    outputs:
-      should_sync: ${{ steps.check.outputs.should_sync }}
-    steps:
-      - name: 检查本时段是否已发布
-        id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FORCE_SYNC: ${{ inputs.force }}
-          TZ: Asia/Shanghai
-        run: |
-          set -eu
-          if [[ "$FORCE_SYNC" != true ]]; then
-            read -r day time <<< "$(date '+%F %H:%M')"
-            if [[ "$time" < '06:17' ]]; then
-              day=$(date -d "$day yesterday" +%F)
-              start='19:23'
-            elif [[ "$time" < '19:23' ]]; then
-              start='06:17'
-            else
-              start='19:23'
-            fi
-            since=$(date -u -d "$day $start +0800" '+%FT%TZ')
-            if runs=$(gh api --method GET --paginate \
-              "repos/$GITHUB_REPOSITORY/actions/workflows/sync-worlds.yml/runs" \
-              -f status=completed -f created=">=$since" -f per_page=100 \
-              --jq '.workflow_runs[].id'); then
-              for run in $runs; do
-                if published=$(gh api --method GET \
-                  "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" \
-                  --jq '.jobs[].steps[] | select(.name == "Run ./.github/actions/publish-feed" and .conclusion == "success") | .name') && [[ -n "$published" ]]; then
-                  echo 'should_sync=false' >> "$GITHUB_OUTPUT"
-                  echo "WorldFeed 已由运行 $run 发布，跳过重复采集。"
-                  exit 0
-                fi
-              done
-            else
-              echo '::warning::无法查询近期运行记录，继续本次同步。'
-            fi
-          fi
-          echo 'should_sync=true' >> "$GITHUB_OUTPUT"
   sync:
-    needs: freshness
-    if: needs.freshness.outputs.should_sync == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ENABLE_SCHEDULED_SYNC == 'true')
     runs-on: ubuntu-22.04
     timeout-minutes: 100
+    env:
+      APIFY_SYNC_BUDGET: '1.50'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -81,22 +37,65 @@ jobs:
             data/state/apify_x
           key: worlds-sources-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: worlds-sources-
-      - run: uv run playwright install --with-deps chromium
-      - name: Refresh public directory seeds
-        id: catalogs
-        continue-on-error: true
-        run: uv run python -m src.catalog_discovery
+      - name: Restore durable journal and plan retries
+        id: plan
         env:
-          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY || secrets.FIRECRAWL_TOKEN }}
-      - name: Collect X posts and thread evidence
-        id: apify
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          uv run python -m src.sync_checkpoint restore
+          args=()
+          if [[ "$FORCE_SYNC" == true ]]; then args+=(--force); fi
+          uv run python -m src.sync_checkpoint plan --clock "$(date -u +%FT%TZ)" "${args[@]}"
+      - name: Refresh public directory seeds
+        id: directory
+        if: steps.plan.outputs.directory == 'true'
         continue-on-error: true
-        timeout-minutes: 8
-        run: uv run python -m src.apify_x --mode incremental --actor kaito --page-size 20 --budget-usd 1.50
+        env:
+          WINDOW: ${{ steps.plan.outputs.window }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY || secrets.FIRECRAWL_TOKEN }}
+        run: |
+          uv run python -m src.sync_checkpoint mark "$WINDOW" directory pending
+          uv run python -m src.catalog_discovery
+      - name: Record directory discovery
+        if: "!cancelled() && steps.plan.outputs.directory == 'true'"
+        env:
+          WINDOW: ${{ steps.plan.outputs.window }}
+          OUTCOME: ${{ steps.directory.outcome }}
+        run: uv run python -m src.sync_checkpoint mark "$WINDOW" directory "$OUTCOME"
+      - name: Collect X posts and thread evidence
+        id: x
+        if: steps.plan.outputs.x == 'true'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          WINDOW: ${{ steps.plan.outputs.window }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
+          FORCE_SYNC: ${{ inputs.force }}
+        run: |
+          uv run python -m src.sync_checkpoint mark "$WINDOW" x pending
+          args=()
+          if [[ "$FORCE_SYNC" == true ]]; then args+=(--force-window); fi
+          uv run python -m src.apify_x --mode incremental --actor kaito --page-size 20 --budget-usd "$APIFY_SYNC_BUDGET" --sync-window "$WINDOW" --checkpoint --deadline-seconds 1320 "${args[@]}"
+      - name: Record X collection
+        if: "!cancelled() && steps.plan.outputs.x == 'true'"
+        env:
+          WINDOW: ${{ steps.plan.outputs.window }}
+          OUTCOME: ${{ steps.x.outcome }}
+        run: uv run python -m src.sync_checkpoint mark "$WINDOW" x "$OUTCOME"
+      - name: Recover X evidence for titles
+        if: steps.plan.outputs.titles == 'true'
         env:
           APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
-      - run: uv run python -m src.sync_catalog
+        run: uv run python -m src.apify_x --mode incremental --recover-only
+      - if: steps.plan.outputs.titles == 'true'
+        run: uv run playwright install --with-deps chromium
+      - name: Process and generate catalog titles
+        id: titles
+        if: steps.plan.outputs.titles == 'true'
         env:
+          WINDOW: ${{ steps.plan.outputs.window }}
           X_ADAPTER: apify
           ATLAS_BROWSER_CHANNEL: chrome
           GATE_MODEL: ${{ vars.GATE_MODEL || 'auto' }}
@@ -109,11 +108,20 @@ jobs:
           ATLAS_FRONTIER_ONLY: 'true'
           ATLAS_MIN_LIKES: '15'
           AUTO_APPROVE_TRUSTED: ${{ vars.AUTO_APPROVE_TRUSTED || 'true' }}
+        run: |
+          uv run python -m src.sync_checkpoint mark "$WINDOW" titles pending
+          status=0
+          uv run python -m src.sync_catalog || status=$?
+          case "$status" in
+            0) echo 'outcome=success' >> "$GITHUB_OUTPUT" ;;
+            2) echo 'outcome=failure' >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
       - name: Record confirmed daily Apify charges
-        if: always()
+        if: "!cancelled() && steps.plan.outputs.x == 'true'"
         run: uv run python -m src.sync_receipt
       - uses: actions/cache/save@v4
-        if: always()
+        if: "!cancelled() && steps.plan.outputs.titles == 'true'"
         with:
           path: |
             data/raw
@@ -121,39 +129,53 @@ jobs:
             data/state/apify_x
           key: worlds-sources-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/setup-node@v4
+        if: steps.plan.outputs.titles == 'true'
         with:
           node-version: '22'
-      - run: uv run python -m src.generate_trends_report
-      - run: uv run python -m src.fetch_github_stars --refresh
+      - if: steps.plan.outputs.titles == 'true'
+        run: uv run python -m src.fetch_github_stars --refresh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: npm ci && node scripts/probe-embeds.mjs && node scripts/build-feed-data.mjs && npm run build
+      - if: steps.plan.outputs.titles == 'true'
+        run: npm ci && node scripts/probe-embeds.mjs && node scripts/build-feed-data.mjs
         working-directory: feed
         env:
           VITE_ATLAS_URL: ${{ vars.VITE_ATLAS_URL }}
-      - run: uv run python -m src.generate_trends_report
+      - if: steps.plan.outputs.titles == 'true'
+        run: uv run python -m src.generate_trends_report
       - name: Commit snapshot and review queue
+        if: steps.plan.outputs.titles == 'true'
+        env:
+          WINDOW: ${{ steps.plan.outputs.window }}
+          OUTCOME: ${{ steps.titles.outputs.outcome }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/state data/processed/cases.jsonl data/exports reports/frontier_trends_report.md platform/data platform/public/thumbnails feed/public
           if ! git diff --cached --quiet; then
             git commit -m 'Sync catalog and review queue'
             git push origin HEAD:main
           fi
+          uv run python -m src.sync_checkpoint mark "$WINDOW" titles "$OUTCOME"
       - uses: ./.github/actions/publish-static
+        if: steps.plan.outputs.publish == 'true'
         env:
           NEXT_PUBLIC_WORLDFEED_URL: ${{ vars.NEXT_PUBLIC_WORLDFEED_URL }}
       - uses: ./.github/actions/publish-feed
+        if: steps.plan.outputs.publish == 'true'
         env:
           VITE_ATLAS_URL: ${{ vars.VITE_ATLAS_URL }}
-      - name: Record provider outcomes
-        if: always()
+      - uses: ./.github/actions/verify-release
+        if: steps.plan.outputs.publish == 'true'
+        with:
+          previous: ${{ steps.plan.outputs.previous }}
+      - name: Record verified public snapshot
+        if: steps.plan.outputs.publish == 'true'
         env:
-          DIRECTORY_STATUS: ${{ steps.catalogs.outcome }}
-          X_STATUS: ${{ steps.apify.outcome }}
+          WINDOW: ${{ steps.plan.outputs.window }}
+        run: uv run python -m src.sync_checkpoint mark "$WINDOW" publish success
+      - name: Report completion by stage
+        if: "!cancelled() && steps.plan.outcome == 'success'"
+        env:
+          WINDOW: ${{ steps.plan.outputs.window }}
         run: |
-          echo "Directory discovery $DIRECTORY_STATUS. Apify collection $X_STATUS." >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$DIRECTORY_STATUS" != success || "$X_STATUS" != success ]]; then
-            echo "::warning::Partial discovery; inspect provider steps for details."
-          fi
+          set -o pipefail
+          uv run python -m src.sync_checkpoint report "$WINDOW" | tee -a "$GITHUB_STEP_SUMMARY"

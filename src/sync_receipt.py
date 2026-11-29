@@ -33,5 +33,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     result = receipt(read_json(args.ledger)) if args.ledger.exists() else {}
     previous = read_json(args.out) if args.out.exists() else {}
-    write_json(args.out, {**previous, **result})
+    write_json(args.out, previous | {day: record for day, record in result.items()
+                                    if record["runs"] >= previous.get(day, {}).get("runs", 0)})
     print(json.dumps(result))

@@ -1,11 +1,14 @@
-name: Publish static catalog
+name: Publish public catalog and WorldFeed
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - 'platform/**'
+      - 'feed/**'
       - '.github/actions/publish-static/**'
+      - '.github/actions/publish-feed/**'
+      - '.github/actions/verify-release/**'
 permissions:
   contents: write
 concurrency:
@@ -13,9 +16,18 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - uses: ./.github/actions/publish-static
+        env:
+          NEXT_PUBLIC_WORLDFEED_URL: ${{ vars.NEXT_PUBLIC_WORLDFEED_URL }}
+      - uses: ./.github/actions/publish-feed
+        env:
+          VITE_ATLAS_URL: ${{ vars.VITE_ATLAS_URL }}
+      - uses: ./.github/actions/verify-release
+        with:
+          previous: ${{ github.event.before }}

@@ -92,7 +92,7 @@ def save_gate_receipt(root, tweet_id, cache, accepted):
         write_json(path, record)
 
 
-def qualify(groups, root, *, model, limit, config=None):
+def qualify(groups, root, *, model, limit, config=None, deferred=None, declined=None):
     if config is None:
         config = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/seeds.yaml").read_text())
     excluded = {a.casefold() for a in config.get("excluded_aggregator_accounts", [])}
@@ -205,5 +205,15 @@ def qualify(groups, root, *, model, limit, config=None):
     with ThreadPoolExecutor(max_workers=2 if model.startswith("MiniMax-") else 4) as pool:
         for accepted in pool.map(classify, batches):
             selected.extend(accepted)
+    if deferred is not None:
+        deferred.update(group.original.post.tweet_id for group, path, _ in items_to_check
+                        if not path.exists())
+    if declined is not None:
+        accepted_ids = {group.original.post.tweet_id for group in selected}
+        unattempted_ids = {group.original.post.tweet_id for group, _, _ in batch[limit:]}
+        declined.update(group.original.post.tweet_id for group in groups
+                        if group.original.post.tweet_id not in accepted_ids
+                        and group.original.post.tweet_id not in unattempted_ids
+                        and group.original.post.tweet_id not in (deferred or ()))
     print(f"Relevance filter retained {len(selected)} of {len(groups)} unseen groups")
     return selected
