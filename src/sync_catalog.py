@@ -140,14 +140,22 @@ def sync(pipeline, platform: Path):
         # or project metadata. Use organic ranking and the normal publication rules.
         remaining = [group for group in remaining if previously_declined_with_media(group, root, signals)]
     batches = 1 if mock else max(1, int(os.getenv("ATLAS_BACKLOG_BATCHES", "1")))
+    pending_path = root / "state/title_pending.json"
+    pending = set(read_json(pending_path)) if pending_path.exists() else set()
+    pending.difference_update(post_id(url) for url in known_sources)
+    deferred = set()
+    declined = set()
     for batch in range(batches):
         groups = remaining
         if not mock:
+            groups.sort(key=lambda g: g.original.post.tweet_id not in pending)
             groups = qualify(groups, root, config=config, model=os.getenv("GATE_MODEL","auto"),
-                             limit=int(os.getenv("ATLAS_GATE_LIMIT", "300")))
+                             limit=int(os.getenv("ATLAS_GATE_LIMIT", "300")), deferred=deferred,
+                             declined=declined)
             groups = rank_groups(groups, attempts, frontier_only=frontier_only, signals=signals)
             if minimum and not mock and repair.exists():
                 groups.sort(key=lambda g:g.original.post.tweet_id not in recovered)
+            groups.sort(key=lambda g: g.original.post.tweet_id not in pending)
             groups = groups[:int(os.getenv("ATLAS_EXTRACT_LIMIT", "60"))]
         if groups:
             if mock:
@@ -197,7 +205,14 @@ def sync(pipeline, platform: Path):
                         return None
 
                 with ThreadPoolExecutor(max_workers=max(1, int(os.getenv("ATLAS_EXTRACT_WORKERS", "4")))) as pool:
-                    prepared = [case for case in pool.map(prepare, groups) if case is not None]
+                    prepared = []
+                    for group, case in zip(groups, pool.map(prepare, groups)):
+                        identifier = group.original.post.tweet_id
+                        if case is None:
+                            deferred.add(identifier)
+                        else:
+                            pending.discard(identifier)
+                            prepared.append(case)
                 if prepared:
                     rows = merge_prepared_cases(prepared, rows, root)
             else:
@@ -211,6 +226,9 @@ def sync(pipeline, platform: Path):
         completed = {g.original.post.tweet_id for g in groups}
         remaining = [g for g in remaining if g.original.post.tweet_id not in completed]
         print(f"Completed candidate batch {batch + 1}/{batches}: {len(groups)} extraction attempts", flush=True)
+    if not mock and (pending or deferred or pending_path.exists()):
+        pending = (pending - declined) | deferred
+        write_json(pending_path, sorted(pending))
     candidates = [c.model_dump(mode="json") for c in rows if c.review_status != ReviewStatus.REJECTED]
     if os.getenv("ATLAS_BACKLOG_ONLY", "").lower() == "true":
         candidates = [row for row in candidates if row["world_id"] not in existing_ids]
@@ -237,6 +255,7 @@ def sync(pipeline, platform: Path):
         else:
             prepare_attribution(root, policy, rows)
     publish(root, platform, auto=auto)
+    return not pending
 
 
 if __name__ == "__main__":
@@ -246,4 +265,6 @@ if __name__ == "__main__":
     root = PROJECT / "data"
     with httpx.Client(timeout=45) as http, run_lock(root):
         pipeline = Pipeline(os.environ.get("X_ADAPTER", "x_api_v2"), root, None, root / "exports/report.md", http)
-        sync(pipeline, PROJECT / "platform")
+        if not sync(pipeline, PROJECT / "platform"):
+            print("Title processing is incomplete; saved successful work and deferred IDs")
+            raise SystemExit(2)
