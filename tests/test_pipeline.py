@@ -194,6 +194,7 @@ def test_openai_request_uses_strict_case_schema(monkeypatch, offline, tmp_path):
 
     offline("run-all")
     sample = read_rows(tmp_path / "data/processed/cases.jsonl", AIWorldCase)[0]
+    sample.title_en = "Terra Blocks"
     requests = []
 
     def create(**kwargs):
@@ -205,6 +206,7 @@ def test_openai_request_uses_strict_case_schema(monkeypatch, offline, tmp_path):
     params = requests[0]
     assert params["store"] is False
     output = params["text"]["format"]
+    assert output["schema"]["properties"]["title_en"]["type"] == "string"
     assert output["name"] == "AIWorldCase"
     assert output["strict"] is True
     assert "reported_cost_usd" in output["schema"]["required"]

@@ -5,7 +5,7 @@ import { copy, useLang } from "@/lib/i18n";
 import { feedBase } from "@/lib/worlds";
 import { CommandSearch } from "./command-search";
 import meta from "@/data/meta.json";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 const subscribe = () => () => {};
 export function useFeedBase() {
   return useSyncExternalStore(
@@ -28,6 +28,39 @@ export function Shell({
   const [lang, toggle] = useLang(),
     t = copy[lang],
     base = useFeedBase();
+  useEffect(() => {
+    const controller = new AbortController();
+    let checking = false;
+    async function checkRelease() {
+      if (document.hidden || checking) return;
+      checking = true;
+      try {
+        const response = await fetch("/atlas-release.json", {
+          cache: "no-store", signal: controller.signal,
+        });
+        if (!response.ok) return;
+        const release = await response.json();
+        if (release.format === 1 && Date.parse(release.catalogUpdatedAt) > Date.parse(meta.last_updated_at)
+            && sessionStorage.getItem("atlas:refresh") !== release.catalogUpdatedAt) {
+          sessionStorage.setItem("atlas:refresh", release.catalogUpdatedAt);
+          location.reload();
+        }
+      } catch {
+        // An offline tab keeps its current catalog.
+      } finally {
+        checking = false;
+      }
+    }
+    const timer = window.setInterval(checkRelease, 300_000);
+    document.addEventListener("visibilitychange", checkRelease);
+    window.addEventListener("pageshow", checkRelease);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", checkRelease);
+      window.removeEventListener("pageshow", checkRelease);
+    };
+  }, []);
   return (
     <>
       <header>
