@@ -168,18 +168,22 @@ for (const [index, w] of frontier.entries()) {
     skills_zh: strings(w.skills_or_prompts_used),
     skills_en: english(extra.skills || tr.sp || w.skills_or_prompts_used),
     evidence_quotes: quotes,
+    first_seen_at: w.first_seen_at || null,
     published_at: w.published_at || null,
     ...(feedAddedOn && { feed_added_on: feedAddedOn }),
   });
 }
 const ids = new Set(items.map((w) => w.world_id));
 if (ids.size !== items.length) throw Error("Duplicate world IDs in snapshot");
-function rank(w) {
-  return w.tier === "mirror" ? 0 : w.verified_playable ? 1 : 2;
+function addedAt(w) {
+  return Math.max(
+    Date.parse(w.first_seen_at || w.published_at || "") || 0,
+    w.feed_added_on ? Date.parse(w.feed_added_on + "T00:00:00+08:00") : 0,
+  );
 }
 items.sort(
   (a, b) =>
-    rank(a) - rank(b) ||
+    addedAt(b) - addedAt(a) ||
     (b.published_at || "").localeCompare(a.published_at || "") ||
     a.world_id.localeCompare(b.world_id),
 );

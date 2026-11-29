@@ -17,6 +17,8 @@ import { useFeedBase } from "./atlas-shell";
 import { WorldPreview } from "./world-preview";
 const ordered = [...worlds].sort(
   (a, b) =>
+    (Date.parse(b.first_seen_at || b.published_at || "") || 0) -
+      (Date.parse(a.first_seen_at || a.published_at || "") || 0) ||
     (b.published_at || "").localeCompare(a.published_at || "") ||
     a.world_id.localeCompare(b.world_id),
 );
@@ -106,19 +108,9 @@ export function WorldCatalog() {
     !model || w.models_used.some((m) => family(m) === model);
   const matchTheme = (w: World) => !theme || w.theme_category === theme;
   const matchStack = (w: World) => !stack || w.tech_stack.includes(stack);
-  const filtered = matches.filter(
+  const rows = matches.filter(
     (w) => matchModel(w) && matchTheme(w) && matchStack(w),
   );
-  // Lead the mixed catalog with one desktop row of directly playable worlds.
-  const lead =
-    mode === "all"
-      ? filtered
-          .filter((w) => hasLiveDemo(w) && playable.has(w.world_id))
-          .slice(0, 4)
-      : [];
-  const rows = lead.length
-    ? [...lead, ...filtered.filter((w) => !lead.includes(w))]
-    : filtered;
   const modelCounts = tally(
     matches.filter((w) => matchTheme(w) && matchStack(w)),
     (w) => w.models_used.map(family),

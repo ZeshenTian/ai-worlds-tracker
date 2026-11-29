@@ -27,7 +27,7 @@ const feed = process.env.TEST_FEED_URL || "http://127.0.0.1:8871";
 const json = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
 const pool = await json("feed/dist/data/feed.json");
 const frontier = (await json("data/exports/ai_worlds.json")).filter(
-  (x) => x.model_era === "frontier",
+  (x) => x.model_era === "frontier" && x.review_status !== "rejected",
 );
 const ids = pool.map((x) => x.world_id);
 assert.deepEqual(
@@ -43,28 +43,29 @@ assert.ok(
       Number.isFinite(x.x_likes),
   ),
 );
-const first = pool[0];
+const first = pool.find((w) => w.world_id === "world-3bc9b04773e624981797759d");
+const nextWorld = pool[(pool.indexOf(first) + 1) % pool.length];
 const sorted = [...frontier].sort(
   (a, b) =>
+    (Date.parse(b.first_seen_at || b.published_at) || 0) -
+      (Date.parse(a.first_seen_at || a.published_at) || 0) ||
     (b.published_at || "").localeCompare(a.published_at || "") ||
     a.world_id.localeCompare(b.world_id),
 );
 const live = (w) =>
   Boolean(w.live_demo_url) && w.demo_health_status !== "broken";
-const firstRow = sorted
-  .filter((w) => live(w) && ids.includes(w.world_id))
-  .slice(0, 4);
 const buckets = {
   playable: sorted.filter(live),
   video: sorted.filter((w) => !live(w)),
-  all: [...firstRow, ...sorted.filter((w) => !firstRow.includes(w))],
+  all: sorted,
 };
-const rank = (w) => (w.tier === "mirror" ? 0 : w.verified_playable ? 1 : 2);
+const added = (w) => Math.max(Date.parse(w.first_seen_at || w.published_at) || 0,
+  Date.parse(w.feed_added_on + "T00:00:00+08:00") || 0);
 assert.deepEqual(
   pool,
   [...pool].sort(
     (a, b) =>
-      rank(a) - rank(b) ||
+      added(b) - added(a) ||
       (b.published_at || "").localeCompare(a.published_at || "") ||
       a.world_id.localeCompare(b.world_id),
   ),
@@ -285,6 +286,8 @@ try {
         .getAttribute("href");
       assert.equal(new URL(playURL).origin, feed);
       await snapshot(feed);
+      await p.goto(feed, { waitUntil: "domcontentloaded" });
+      await p.locator('.stage[data-world="' + pool[0].world_id + '"]').waitFor();
       await p.goto(playURL, { waitUntil: "domcontentloaded" });
       const frame = p.locator("iframe[data-world-embed]"),
         stage = p.locator(".stage");
@@ -365,13 +368,13 @@ try {
       await p.keyboard.press("ArrowDown");
       await p.waitForFunction(
         (id) => document.querySelector(".stage")?.dataset.world === id,
-        pool[1].world_id,
+        nextWorld.world_id,
       );
       assert.equal(await originalFrame.evaluate((e) => e.isConnected), false);
-      assert.equal(await model.getAttribute("title"), pool[1].primary_model);
+      assert.equal(await model.getAttribute("title"), nextWorld.primary_model);
       if (
-        pool[1].models_used.includes("GPT-6 Astra") &&
-        pool[1].models_used.includes("Gemini 4 Carbon")
+        nextWorld.models_used.includes("GPT-6 Astra") &&
+        nextWorld.models_used.includes("Gemini 4 Carbon")
       )
         assert.equal(await model.getAttribute("title"), "Gemini 4 Carbon");
 
@@ -419,7 +422,7 @@ try {
       await p.keyboard.press("ArrowDown");
       await p.waitForFunction(
         (id) => document.querySelector(".stage")?.dataset.world === id,
-        pool[1].world_id,
+        nextWorld.world_id,
       );
       await p.locator("[data-action=prev]").click();
       await p.waitForFunction(
