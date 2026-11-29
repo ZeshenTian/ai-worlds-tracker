@@ -465,6 +465,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://app.usecrayon.ai/play/thread-ripper": {
+    "embeddable": false,
+    "reason": "x_frame_options",
+    "status": 200,
+    "final_url": "https://app.usecrayon.ai/play/thread-ripper",
+    "checked_at": "2026-11-29T01:19:47.817Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://arkenfall.site/": {
     "embeddable": true,
     "reason": "allowed",
@@ -1546,7 +1555,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-11-28T19:12:17.775Z",
+    "checked_at": "2026-11-29T01:19:48.108Z",
     "origin": null,
     "login_required": false
   },
@@ -2830,7 +2839,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-11-28T19:12:18.247Z",
+    "checked_at": "2026-11-29T01:19:48.146Z",
     "origin": null,
     "login_required": false
   },

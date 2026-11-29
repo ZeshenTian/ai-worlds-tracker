@@ -2002,7 +2002,7 @@
     "repo_url": null,
     "original_post_url": "https://x.com/prasenx/status/2126314965833560130",
     "preview_video_url": null,
-    "thumbnail_url": "/thumbnails/world-851c3b381930d4a2d6da033d-x.webp",
+    "thumbnail_url": "/thumbnails/world-851c3b381930d4a2d6da033d.webp",
     "summary_zh": "作者使用 claude fable 5.2 构建了一个雪天游戏，整个项目为一个98KB的HTML文件，不包含图片、3D模型或声音文件。玩家可以在网页上点击游玩，通过鼠标锁定进行pack和throw操作。",
     "summary_en": "The author used claude fable 5.2 to build a snow day game contained entirely in a single 98kb HTML file with no images, 3D models, or sound files. Players can click to play, lock the mouse to interact, and perform pack and throw actions.",
     "workflow_steps_zh": [
@@ -4208,7 +4208,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2368,
-    "github_stars": 270,
+    "github_stars": 272,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
