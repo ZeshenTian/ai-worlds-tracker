@@ -24,12 +24,6 @@ const ordered = [...worlds].sort(
 );
 const modes = ["all", "playable", "video"] as const;
 type Mode = (typeof modes)[number];
-const playableCount = ordered.filter(hasLiveDemo).length;
-const totals = {
-  playable: playableCount,
-  video: ordered.length - playableCount,
-  all: ordered.length,
-};
 const formatCount = (n: number) => n.toLocaleString("en-US");
 function tally(rows: World[], values: (world: World) => string[]) {
   const counts = new Map<string, number>();
@@ -90,11 +84,8 @@ export function WorldCatalog() {
     () => ordered.map((w) => localizedWorld(w, lang)),
     [lang],
   );
-  const scoped = localized.filter(
-    (w) => mode === "all" || hasLiveDemo(w) === (mode === "playable"),
-  );
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = scoped.filter(
+  const searched = localized.filter(
     (w) =>
       !terms.length ||
       terms.every((term) =>
@@ -108,9 +99,14 @@ export function WorldCatalog() {
     !model || w.models_used.some((m) => family(m) === model);
   const matchTheme = (w: World) => !theme || w.theme_category === theme;
   const matchStack = (w: World) => !stack || w.tech_stack.includes(stack);
-  const rows = matches.filter(
+  const inMode = (w: World) => mode === "all" || hasLiveDemo(w) === (mode === "playable");
+  const matches = searched.filter(inMode);
+  const acrossModes = searched.filter(
     (w) => matchModel(w) && matchTheme(w) && matchStack(w),
   );
+  const playableCount = acrossModes.filter(hasLiveDemo).length;
+  const totals = { all: acrossModes.length, playable: playableCount, video: acrossModes.length - playableCount };
+  const rows = acrossModes.filter(inMode);
   const modelCounts = tally(
     matches.filter((w) => matchTheme(w) && matchStack(w)),
     (w) => w.models_used.map(family),
@@ -186,9 +182,6 @@ export function WorldCatalog() {
               onClick={() => {
                 if (value === mode) return;
                 setMode(value);
-                M("");
-                T("");
-                K("");
                 P(1);
                 url(1, query, true, value);
               }}

@@ -11,7 +11,7 @@
     "probe": "node scripts/probe-embeds.mjs",
     "mirrors": "node scripts/build-mirrors.mjs",
     "data": "node scripts/build-feed-data.mjs",
-    "build": "npm run mirrors && npm run data && tsc --noEmit && vite build",
+    "build": "npm run mirrors && npm run data && tsc --noEmit && vite build && node scripts/export-release.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "verify": "node scripts/verify-feed.mjs"
   },

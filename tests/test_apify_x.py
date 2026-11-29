@@ -537,3 +537,45 @@ def test_gap_retry_replays_only_failed_and_scoped_authors(tmp_path,monkeypatch):
     assert all("from:existing" not in q and "from:removed" not in q and q!="generic" for q in requests)
     result=read_json(ledger.path.parent/"phase2_recovery.json")
     assert result["repair_labels"]=={"repair-old-fail":"old-fail"}
+
+
+def test_cold_cache_with_existing_spend_does_not_start_paid_run(tmp_path):
+    from datetime import UTC, datetime
+
+    today = datetime.now(UTC).date().isoformat()
+    x.write_json(tmp_path / "state/sync_spend.json", {
+        today: {"runs": 2, "reported_usd": "0", "unreported_runs": 1},
+    })
+    calls = []
+    def request(req):
+        calls.append(req.method)
+        return httpx.Response(500)
+
+    with httpx.Client(transport=httpx.MockTransport(request)) as client:
+        ledger = x.RunLedger(tmp_path, client, daily=True)
+        with pytest.raises(ValueError, match="Unreconciled daily Apify spend"):
+            ledger.fetch("cold", {"max_results": 1})
+    assert calls == []
+
+
+def test_incremental_reports_partial_collection(tmp_path, monkeypatch):
+    monkeypatch.setattr(x, "discover_queries", lambda _: {"broad": ["first", "second"]})
+    monkeypatch.setattr(x, "thread_queries", lambda *_: [])
+
+    observed = []
+    unavailable = True
+
+    def search(_ledger, query, *_):
+        source = query.split()[0]
+        observed.append(source)
+        if source == "second" and unavailable:
+            raise ValueError("provider unavailable")
+        return []
+
+    monkeypatch.setattr(x, "search", search)
+    ledger = x.RunLedger(tmp_path, None, daily=True)
+    window = "2026-11-29T06:17"
+    assert x.incremental(ledger, {}, date(2026, 11, 29), 20, window=window) is False
+    unavailable = False
+    assert x.incremental(ledger, {}, date(2026, 11, 29), 20, window=window) is True
+    assert observed == ["first", "second", "second"]

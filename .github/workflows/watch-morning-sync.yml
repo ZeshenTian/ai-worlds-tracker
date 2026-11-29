@@ -1,0 +1,26 @@
+name: Watch morning WorldFeed update
+on:
+  workflow_dispatch:
+  schedule:
+    # Asia/Shanghai: check at 08:03, retry the alert check at 08:33.
+    - cron: "3 0 * * *"
+    - cron: "33 0 * * *"
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: worlds-morning-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_SCHEDULED_SYNC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --python 3.11
+      - name: Check public release deadline and raise one daily alert
+        run: uv run python -m src.sync_watch
+        env:
+          GH_TOKEN: ${{ github.token }}

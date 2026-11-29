@@ -130,6 +130,8 @@ for (const [index, w] of frontier.entries()) {
     title: w.title,
     title_en:
       en(extra.title) ||
+      en(tr.title) ||
+      en(w.title_en) ||
       en(w.title) ||
       summaryEn.split(/[.!?]\s/)[0] ||
       "Interactive world",

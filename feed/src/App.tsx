@@ -14,12 +14,18 @@ export function App() {
     item = rows[i],
     en = lang === "en";
   useEffect(() => {
-    fetch("/data/feed.json")
-      .then((r) => {
-        if (!r.ok) throw Error();
-        return r.json();
-      })
-      .then((list: FeedItem[]) => {
+    const controller = new AbortController();
+    let checking = false;
+    let loaded: string | undefined;
+    async function refresh() {
+      if (document.hidden || checking) return;
+      checking = true;
+      try {
+        const response = await fetch("/data/feed.json", { cache: "no-cache", signal: controller.signal });
+        if (!response.ok) throw Error();
+        const snapshot = await response.text();
+        if (controller.signal.aborted || snapshot === loaded) return;
+        const list: FeedItem[] = JSON.parse(snapshot);
         const clean = list.filter(
           (w) =>
             w.model_era === "frontier" &&
@@ -36,8 +42,26 @@ export function App() {
           ),
         );
         setRows(clean);
-      })
-      .catch(() => fail(true));
+        loaded = snapshot;
+        fail(false);
+      } catch {
+        if (loaded === undefined && !controller.signal.aborted) fail(true);
+      } finally {
+        checking = false;
+      }
+    }
+    void refresh();
+    const timer = window.setInterval(refresh, 300_000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("pageshow", refresh);
+    window.addEventListener("focus", refresh);
+    return () => {
+      controller.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("focus", refresh);
+    };
   }, []);
   const move = useCallback(
     (n: number) => {

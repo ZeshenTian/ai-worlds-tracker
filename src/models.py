@@ -181,6 +181,7 @@ class AIWorldCase(Record):
     work_type: Literal["interactive_world", "coded_3d_scene"] = "interactive_world"
     world_id: Text
     title: Text
+    title_en: Text | None = None
     summary: Text
     summary_en: Text | None = None
     workflow_steps_en: list[Text] = Field(default_factory=list)

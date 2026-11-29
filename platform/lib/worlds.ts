@@ -23,7 +23,7 @@ export function localizedWorld(w: World, lang: Lang): World {
   const tr = enMap[w.world_id] || {};
   const quotes = englishList(w.evidence_quotes);
   const summary = englishText(tr.summary) || englishText(w.summary_en) || englishText(w.summary) || quotes[0] || "";
-  return {...w, title: englishText(tr.title) || englishText(w.title) || summary.split(/[.!?]\s/)[0] || "3D scene",
+  return {...w, title: englishText(tr.title) || englishText(w.title_en) || englishText(w.title) || summary.split(/[.!?]\s/)[0] || "3D scene",
     author_name: englishText(tr.author) || englishText(w.author_name), author_handle: englishText(w.author_handle),
     summary, summary_en:summary, models_used:englishList(w.models_used),
     evidence_quotes:quotes, tech_stack:englishList(tr.tech_stack ?? w.tech_stack)};
@@ -79,6 +79,7 @@ export interface World {
   work_type?: "interactive_world" | "coded_3d_scene";
   world_id: string;
   title: string;
+  title_en?: string | null;
   summary: string;
   summary_en?: string | null;
   workflow_steps_en?: string[];
