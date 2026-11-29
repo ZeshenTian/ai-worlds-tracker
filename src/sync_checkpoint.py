@@ -1,7 +1,7 @@
 """Persist the small sync journal independently of the Actions cache."""
 
 import argparse
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 import os
 from pathlib import Path
 import subprocess
@@ -109,6 +109,7 @@ class Checkpoint:
             completed.pop("publish", None)
         elif status == "success":
             completed["published_revision"] = git("rev-parse", "HEAD").decode().strip()
+            completed["published_at"] = datetime.now(UTC).isoformat()
         write_json(self.state / "windows.json", dict(sorted(windows.items())[-16:]))
         self.save()
 
