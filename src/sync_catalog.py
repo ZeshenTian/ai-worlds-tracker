@@ -142,7 +142,12 @@ def sync(pipeline, platform: Path):
     batches = 1 if mock else max(1, int(os.getenv("ATLAS_BACKLOG_BATCHES", "1")))
     pending_path = root / "state/title_pending.json"
     pending = set(read_json(pending_path)) if pending_path.exists() else set()
-    pending.difference_update(post_id(url) for url in known_sources)
+    # Non-X catalog entries (e.g. GitHub or showcase URLs) can appear in known_sources.
+    for url in known_sources:
+        try:
+            pending.discard(post_id(url))
+        except ValueError:
+            pass
     deferred = set()
     declined = set()
     for batch in range(batches):

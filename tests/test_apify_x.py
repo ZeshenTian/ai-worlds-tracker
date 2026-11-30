@@ -579,3 +579,90 @@ def test_incremental_reports_partial_collection(tmp_path, monkeypatch):
     unavailable = False
     assert x.incremental(ledger, {}, date(2026, 11, 29), 20, window=window) is True
     assert observed == ["first", "second", "second"]
+
+
+def test_incremental_unwedges_records_at_or_below_since_id_and_finishes_multipage_window(
+    tmp_path, monkeypatch
+):
+    from src.storage import write_json
+
+    monkeypatch.setattr(x, "discover_queries", lambda _: {"broad": ["stuck", "busy"]})
+    monkeypatch.setattr(x, "thread_queries", lambda *_: [])
+    stuck_key = x.digest("stuck")
+    write_json(
+        tmp_path / "state/apify_x/cursors.json",
+        {
+            "queries": {
+                stuck_key: {
+                    "since_id": "100",
+                    "candidate_high": "100",
+                    "upper": "200",
+                    "floor": "2026-11-26",
+                    "through": "2026-11-27",
+                }
+            }
+        },
+    )
+    pages = {
+        "stuck": iter(
+            [
+                # Provider returns in-bounds rows plus one older row <= since_id.
+                [tweet(150), tweet(90)],
+                # Follow-up round opens and finishes the current sync window.
+                [tweet(220)],
+            ]
+        ),
+        "busy": iter(
+            [
+                [tweet(500), tweet(490)],
+                [tweet(480)],
+            ]
+        ),
+    }
+    calls = []
+
+    def search(_ledger, query, *_):
+        source = query.split()[0]
+        calls.append((source, query))
+        return next(pages[source])
+
+    monkeypatch.setattr(x, "search", search)
+    ledger = x.RunLedger(tmp_path, None, daily=True)
+    window = "2026-11-30T19:23"
+    assert x.incremental(ledger, {}, date(2026, 11, 30), 2, window=window) is True
+    state = read_json(tmp_path / "state/apify_x/cursors.json")["queries"]
+    assert state[stuck_key]["since_id"] == "220"
+    assert state[stuck_key]["completed_window"] == window
+    assert "upper" not in state[stuck_key]
+    busy_key = x.digest("busy")
+    assert state[busy_key]["since_id"] == "500"
+    assert state[busy_key]["completed_window"] == window
+    assert any("max_id:489" in q for s, q in calls if s == "busy")
+
+
+def test_incremental_still_rejects_records_above_upper_bound(tmp_path, monkeypatch):
+    from src.storage import write_json
+
+    monkeypatch.setattr(x, "discover_queries", lambda _: {"broad": ["broken"]})
+    monkeypatch.setattr(x, "thread_queries", lambda *_: [])
+    key = x.digest("broken")
+    write_json(
+        tmp_path / "state/apify_x/cursors.json",
+        {
+            "queries": {
+                key: {
+                    "since_id": "100",
+                    "candidate_high": "100",
+                    "upper": "200",
+                    "floor": "2026-11-29",
+                    "window": "2026-11-30T19:23",
+                }
+            }
+        },
+    )
+    monkeypatch.setattr(x, "search", lambda *_: [tweet(250)])
+    ledger = x.RunLedger(tmp_path, None, daily=True)
+    assert x.incremental(ledger, {}, date(2026, 11, 30), 2, window="2026-11-30T19:23") is False
+    cursor = read_json(tmp_path / "state/apify_x/cursors.json")["queries"][key]
+    assert cursor["error"] == "Upstream returned records outside the cursor bounds"
+    assert cursor["since_id"] == "100"

@@ -283,3 +283,49 @@ def test_retry_invalid_cached_proposal_and_ground_native_workflow(tmp_path):
     second = prepare_case(group, [], tmp_path, "standard", lambda: extract)
     assert second == case
     assert len(calls) == 2
+
+
+def test_sync_catalog_ignores_non_x_source_urls_when_pruning_pending(tmp_path, monkeypatch):
+    from src.cli import Pipeline
+    from src.storage import write_json, write_rows
+    from src import sync_catalog
+
+    root = tmp_path / "data"
+    platform = tmp_path / "platform"
+    (root / "raw/x").mkdir(parents=True)
+    proposal = json.loads((FIXTURES / "extractions.json").read_text())["900001"]
+    x_case = AIWorldCase.model_validate(
+        {
+            **proposal,
+            "world_id": "world-x-known",
+            "source_kind": "x_post",
+            "original_post_url": "https://x.com/forestlab/status/900001",
+            "author_handle": "forestlab",
+            "dedup_fingerprint": "x:900001",
+        }
+    )
+    github_case = AIWorldCase.model_validate(
+        {
+            **proposal,
+            "world_id": "world-github-known",
+            "source_kind": "primary_page",
+            "original_post_url": "https://github.com/Twarga/Street-Trash-III-Dezombifie-Clone-",
+            "related_post_urls": ["https://www.aigameshare.com/games/aetherfall-shrine"],
+            "author_handle": "Twarga",
+            "author_name": "Twarga",
+            "repo_url": "https://github.com/Twarga/Street-Trash-III-Dezombifie-Clone-",
+            "dedup_fingerprint": "https://github.com/twarga/street-trash-iii-dezombifie-clone-",
+        }
+    )
+    write_rows(root / "processed/cases.jsonl", [x_case, github_case])
+    write_json(root / "state/title_pending.json", ["900001"])
+    seeds = tmp_path / "seeds.yaml"
+    seeds.write_text("seed_urls: []\n")
+
+    async def noop_verify(*args, **kwargs):
+        return None
+
+    monkeypatch.setattr(sync_catalog, "verify", noop_verify)
+    monkeypatch.setattr(sync_catalog, "publish", lambda *args, **kwargs: None)
+    pipeline = Pipeline("mock", root, seeds, root / "exports/report.md", None)
+    assert sync_catalog.sync(pipeline, platform) is True
