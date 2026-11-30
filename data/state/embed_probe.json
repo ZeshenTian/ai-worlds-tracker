@@ -197,6 +197,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://ainthropos.itch.io/nacre": {
+    "embeddable": false,
+    "reason": "frame_ancestors",
+    "status": 200,
+    "final_url": "https://ainthropos.itch.io/nacre",
+    "checked_at": "2026-11-30T14:46:07.499Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://airsup.ai/lab/sr-71?mach=3.2": {
     "embeddable": true,
     "reason": "allowed",
@@ -255,6 +264,13 @@
     "status": 200,
     "final_url": "https://allaiinc.org/Starship-Foundry-Isometric-Flight-Lab.html",
     "checked_at": "2026-11-24T15:05:01.512Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://amsterdam-racer.ai.studio/": {
+    "embeddable": false,
+    "reason": "login_wall",
+    "checked_at": "2026-11-30T14:46:07.308Z",
     "origin": null,
     "login_required": false
   },
@@ -1555,7 +1571,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-11-29T01:19:48.108Z",
+    "checked_at": "2026-11-30T14:46:07.769Z",
     "origin": null,
     "login_required": false
   },
@@ -2637,6 +2653,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://neonfluid.com/": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://neonfluid.com/",
+    "checked_at": "2026-11-30T14:46:09.674Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://neonwake.ethraship.com/": {
     "embeddable": true,
     "reason": "allowed",
@@ -2839,7 +2864,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-11-29T01:19:48.146Z",
+    "checked_at": "2026-11-30T14:46:07.968Z",
     "origin": null,
     "login_required": false
   },

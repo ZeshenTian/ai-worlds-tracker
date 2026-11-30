@@ -1,5 +1,75 @@
 [
   {
+    "world_id": "world-e5ac6f3d270cd41d2fb09058",
+    "x_likes": 123,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "coded_3d_scene",
+    "title": "WebGL 纳维-斯托克斯流体游乐场",
+    "title_en": "WebGL Navier-Stokes Fluid Playground",
+    "author": "@samsheffer",
+    "author_en": "@samsheffer",
+    "theme_category": "physics_sim",
+    "models_used": [
+      "Gemini 4 Neon"
+    ],
+    "models_used_en": [
+      "Gemini 4 Neon"
+    ],
+    "primary_model": "Gemini 4 Neon",
+    "model_family": "Gemini",
+    "model_families": [
+      "Gemini"
+    ],
+    "tech_stack": [
+      "WebGL",
+      "Google AI Studio"
+    ],
+    "tech_stack_en": [
+      "WebGL",
+      "Google AI Studio"
+    ],
+    "generation_mode": "unknown",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://neonfluid.com/",
+    "external_demo_url": "https://neonfluid.com/",
+    "repo_url": null,
+    "original_post_url": "https://x.com/samsheffer/status/2125639642330357994",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-e5ac6f3d270cd41d2fb09058-x.webp",
+    "summary_zh": "作者发布的实时 60 fps WebGL 纳维-斯托克斯流体动力学游乐场，支持多点触控与鼠标操作，包含 3D 高光液体着色、HDR 泛光以及 16,384 个 GPU 推进的微粒。页面说明可点击或轻触产生冲击波，拖动绘制湍流。作者称其使用 gemini 4 neon 在 Google AI Studio 中构建，演示站点为 neonfluid.com。未披露生成耗时与费用。",
+    "summary_en": "A real-time 60 fps WebGL Navier-Stokes fluid dynamics playground shipped by the author, with multi-touch and mouse support, 3D specular liquid shading, HDR bloom, and 16,384 GPU-advected micro-particles. The page states visitors can click or tap for shockwaves and drag to paint turbulent streams. The author says it was built with gemini 4 neon in Google AI Studio; the demo is at neonfluid.com. Generation time and cost are not disclosed.",
+    "workflow_steps_zh": [
+      "在 Google AI Studio 中使用 gemini 4 neon 构建该 WebGL 流体游乐场。",
+      "实现实时 60 fps 的纳维-斯托克斯流体动力学模拟。",
+      "加入 3D 高光液体着色与 HDR 泛光。",
+      "加入 16,384 个 GPU 推进的微粒。",
+      "支持多点触控与鼠标：点击或轻触产生冲击波，拖动绘制湍流。",
+      "发布在线演示 neonfluid.com。"
+    ],
+    "workflow_steps_en": [
+      "Built the WebGL fluid playground with gemini 4 neon in Google AI Studio.",
+      "Implemented a real-time 60 fps Navier-Stokes fluid dynamics simulation.",
+      "Added 3D specular liquid shading and HDR bloom.",
+      "Added 16,384 GPU-advected micro-particles.",
+      "Supported multi-touch and mouse: click or tap for shockwaves, drag to paint turbulent streams.",
+      "Shipped the live demo at neonfluid.com."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "a real-time 60 fps webGL navier-stokes fluid dynamics playground with multi-touch and mouse support, 3D specular liquid shading, hdr bloom, and 16,384 gpu-advected micro-particles",
+      "built with gemini 4 neon in @GoogleAIStudio",
+      "Click or tap for shockwaves, drag to paint turbulent streams",
+      "built with gemini 4 neon in @GoogleAIStudio https://t.co/cpsFoz9jHQ"
+    ],
+    "first_seen_at": "2026-11-30T14:45:29+00:00",
+    "published_at": "2026-11-25T17:15:57+00:00",
+    "feed_added_on": "2026-11-30"
+  },
+  {
     "world_id": "world-b237a429490dd533568c1eaf",
     "x_likes": 112,
     "github_stars": null,
@@ -4105,7 +4175,7 @@
   {
     "world_id": "world-6cccce084cd5db99acf860e0",
     "x_likes": 0,
-    "github_stars": 4,
+    "github_stars": 5,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Dustfall",
@@ -5310,7 +5380,7 @@
   },
   {
     "world_id": "world-156b5b1afc4e54b271870bc2",
-    "x_likes": 0,
+    "x_likes": 1492,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -6896,7 +6966,7 @@
   {
     "world_id": "world-0e689bb4fdf48b0966c6cd79",
     "x_likes": 0,
-    "github_stars": 4,
+    "github_stars": 5,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "广州漂移",
@@ -7211,7 +7281,7 @@
   {
     "world_id": "world-f93d3e356f7e05a92902ac46",
     "x_likes": 0,
-    "github_stars": 126,
+    "github_stars": 127,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "SUBLEVEL 07",
@@ -11052,7 +11122,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2368,
-    "github_stars": 272,
+    "github_stars": 286,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
