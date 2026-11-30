@@ -582,9 +582,9 @@ def discover_queries(config):
     accounts = [h for h in accounts if re.fullmatch(r"[A-Za-z0-9_]{1,15}", h, re.ASCII)]
     authored = [
         "("
-        + " OR ".join("from:" + author for author in accounts[n : n + 6])
+        + " OR ".join("from:" + author for author in accounts[n : n + 10])
         + ") (3D OR game OR world OR scene OR diorama OR 游戏)"
-        for n in range(0, len(accounts), 6)
+        for n in range(0, len(accounts), 10)
     ]
     official = [
         f'(to:{handle} OR url:x.com/{handle}/status) (game OR 3D OR world OR playable OR "three.js")'
@@ -1143,90 +1143,125 @@ def incremental(ledger, config, anchor, page_size, *, window=None, force_window=
                     cursor.pop("completed_window", None)
         # Last-attempt time is saved before network I/O, so one expensive query
         # cannot monopolize every short scheduled invocation.
-        ordered = sorted(
-            staggered,
-            key=lambda pair: queries.get(digest(pair[1]), {}).get("attempted_at", ""),
-        )
-        complete = True
-        for source, query in ordered:
-            if ledger.deadline and time.monotonic() >= ledger.deadline:
-                return False
-            key = digest(query)
-            cursor = queries.setdefault(key, {})
-            if window and cursor.get("completed_window") == window:
-                continue
-            now = datetime.now(UTC)
-            if "upper" not in cursor:
-                if anchor < now.date():
-                    bound = datetime.combine(
-                        anchor + timedelta(days=1), datetime.min.time(), tzinfo=UTC
-                    )
-                else:
-                    bound = now
-                # Bound by a Twitter Snowflake rather than a moving date during pagination.
-                cursor["upper"] = str(
-                    ((int(bound.timestamp() * 1000) - 1288834974657) << 22) - 1
+        failed = set()
+        pages = defaultdict(int)
+        max_pages = 12 if window else 1
+        while True:
+            pending_pairs = [
+                pair
+                for pair in staggered
+                if digest(pair[1]) not in failed
+                and pages[digest(pair[1])] < max_pages
+                and not (
+                    window
+                    and queries.get(digest(pair[1]), {}).get("completed_window") == window
                 )
-                cursor["floor"] = (
-                    date.fromisoformat(cursor.get("through", str(anchor)))
-                    - timedelta(days=1)
-                ).isoformat()
-                cursor["candidate_high"] = cursor.get("since_id", "0")
-                cursor["window"] = window
-            cursor["attempted_at"] = now.isoformat()
-            write_json(path, state)
-            lower = (
-                f"since_id:{cursor['since_id']}"
-                if int(cursor.get("since_id") or 0)
-                else f"since:{cursor['floor']}"
+            ]
+            if not pending_pairs:
+                break
+            ordered = sorted(
+                pending_pairs,
+                key=lambda pair: queries.get(digest(pair[1]), {}).get("attempted_at", ""),
             )
-            upper = cursor.get("max_id") or cursor["upper"]
-            term = f"{query} {lower} max_id:{upper} -filter:retweets"
-            try:
-                items = search(
-                    ledger,
-                    term,
-                    f"sync-{source}-{key[:12]}-{upper}-{cursor.get('retry', 0)}",
-                    page_size,
-                )
-            except TimeoutError:
-                return False
-            except (httpx.HTTPError, ValueError) as exc:
-                complete = False
-                cursor["error"] = str(exc)
-                if str(exc).startswith("Partial Apify run"):
-                    # Only retry a known terminal/partial run; ambiguous starts are never
-                    # reissued. Keep both ID bounds until a complete page is durable.
-                    cursor["retry"] = cursor.get("retry", 0) + 1
+            stopped = False
+            for source, query in ordered:
+                if ledger.deadline and time.monotonic() >= ledger.deadline:
+                    return False
+                key = digest(query)
+                cursor = queries.setdefault(key, {})
+                if window and cursor.get("completed_window") == window:
+                    continue
+                pages[key] += 1
+                now = datetime.now(UTC)
+                if "upper" not in cursor:
+                    if anchor < now.date():
+                        bound = datetime.combine(
+                            anchor + timedelta(days=1), datetime.min.time(), tzinfo=UTC
+                        )
+                    else:
+                        bound = now
+                    # Bound by a Twitter Snowflake rather than a moving date during pagination.
+                    cursor["upper"] = str(
+                        ((int(bound.timestamp() * 1000) - 1288834974657) << 22) - 1
+                    )
+                    cursor["floor"] = (
+                        date.fromisoformat(cursor.get("through", str(anchor)))
+                        - timedelta(days=1)
+                    ).isoformat()
+                    cursor["candidate_high"] = cursor.get("since_id", "0")
+                    cursor["window"] = window
+                cursor["attempted_at"] = now.isoformat()
                 write_json(path, state)
-                print(f"{source} query {key[:12]} pending: {exc}", flush=True)
-                if str(exc).startswith(("Apify hard budget reached", "Unreconciled daily Apify spend")):
-                    break
-                continue
-            ids = [int(row["id"]) for row in items if row.get("id")]
-            if any(
-                i > int(upper) or i <= int(cursor.get("since_id") or 0) for i in ids
-            ):
-                cursor["error"] = "Upstream returned records outside the cursor bounds"
-                complete = False
-            else:
-                cursor.pop("error", None)
-                high = max([int(cursor["candidate_high"]), *ids])
-                if len(ids) < page_size:
-                    queries[key] = {
-                        "since_id": str(high),
-                        "through": anchor.isoformat(),
-                        "attempted_at": cursor["attempted_at"],
-                    }
-                    if window and cursor.get("window") == window:
-                        queries[key]["completed_window"] = window
-                    elif window:
-                        complete = False
+                lower = (
+                    f"since_id:{cursor['since_id']}"
+                    if int(cursor.get("since_id") or 0)
+                    else f"since:{cursor['floor']}"
+                )
+                upper = cursor.get("max_id") or cursor["upper"]
+                term = f"{query} {lower} max_id:{upper} -filter:retweets"
+                try:
+                    items = search(
+                        ledger,
+                        term,
+                        f"sync-{source}-{key[:12]}-{upper}-{cursor.get('retry', 0)}",
+                        page_size,
+                    )
+                except TimeoutError:
+                    return False
+                except (httpx.HTTPError, ValueError) as exc:
+                    failed.add(key)
+                    cursor["error"] = str(exc)
+                    if str(exc).startswith("Partial Apify run"):
+                        # Only retry a known terminal/partial run; ambiguous starts are never
+                        # reissued. Keep both ID bounds until a complete page is durable.
+                        cursor["retry"] = cursor.get("retry", 0) + 1
+                    write_json(path, state)
+                    print(f"{source} query {key[:12]} pending: {exc}", flush=True)
+                    if str(exc).startswith(("Apify hard budget reached", "Unreconciled daily Apify spend")):
+                        stopped = True
+                        break
+                    continue
+                lower_id = int(cursor.get("since_id") or 0)
+                upper_id = int(upper)
+                ids = [int(row["id"]) for row in items if row.get("id")]
+                if any(i > upper_id for i in ids):
+                    cursor["error"] = "Upstream returned records outside the cursor bounds"
+                    failed.add(key)
                 else:
-                    cursor.update(candidate_high=str(high), max_id=str(min(ids) - 1))
-                    complete = False
-            write_json(path, state)
-        return complete
+                    in_bounds = [i for i in ids if i > lower_id]
+                    # Some search providers include a boundary or quoted tweet at or below
+                    # since_id once pagination reaches the floor; retain in-bounds IDs and finish.
+                    reached_floor = bool(lower_id) and any(i <= lower_id for i in ids)
+                    cursor.pop("error", None)
+                    high = max([int(cursor["candidate_high"]), *in_bounds])
+                    if (
+                        len(ids) < page_size
+                        or reached_floor
+                        or not in_bounds
+                        or min(in_bounds) - 1 <= lower_id
+                    ):
+                        queries[key] = {
+                            "since_id": str(high),
+                            "through": anchor.isoformat(),
+                            "attempted_at": cursor["attempted_at"],
+                        }
+                        if window and cursor.get("window") == window:
+                            queries[key]["completed_window"] = window
+                    else:
+                        cursor.update(
+                            candidate_high=str(high), max_id=str(min(in_bounds) - 1)
+                        )
+                write_json(path, state)
+            if stopped or not window:
+                break
+        if not window:
+            return not failed and all(
+                "upper" not in queries.get(digest(q), {}) for _, q in staggered
+            )
+        return not failed and all(
+            queries.get(digest(q), {}).get("completed_window") == window
+            for _, q in staggered
+        )
 
 
 def recover_incremental_evidence(ledger):
