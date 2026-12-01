@@ -2107,7 +2107,7 @@
   {
     "world_id": "world-17f9dd4d3b111ad1cae75aa2",
     "x_likes": 1042,
-    "github_stars": 357,
+    "github_stars": 358,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Three.js Particle Fluids",
@@ -7410,7 +7410,7 @@
   },
   {
     "world_id": "world-71b800bc37180ea9f2419a7e",
-    "x_likes": 900,
+    "x_likes": 2452,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -11122,7 +11122,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2368,
-    "github_stars": 286,
+    "github_stars": 289,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
@@ -11337,7 +11337,7 @@
   {
     "world_id": "world-29474e5d16946b3a28edde32",
     "x_likes": 36,
-    "github_stars": 1,
+    "github_stars": 2,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Summer Festival",

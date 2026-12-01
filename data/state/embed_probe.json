@@ -310,6 +310,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://aphelion.pplx.app/": {
+    "embeddable": false,
+    "reason": "x_frame_options",
+    "status": 200,
+    "final_url": "https://aphelion.pplx.app/",
+    "checked_at": "2026-12-01T01:09:31.547Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://app.aiyu.chat/pelican.html": {
     "embeddable": true,
     "reason": "allowed",
@@ -1571,7 +1580,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-11-30T14:46:07.769Z",
+    "checked_at": "2026-12-01T01:09:31.491Z",
     "origin": null,
     "login_required": false
   },
@@ -2864,7 +2873,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-11-30T14:46:07.968Z",
+    "checked_at": "2026-12-01T01:09:31.586Z",
     "origin": null,
     "login_required": false
   },
@@ -3014,6 +3023,15 @@
     "status": 200,
     "final_url": "https://play.justmovetoeurope.com/",
     "checked_at": "2026-11-24T15:06:02.177Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://play.liyue.io/filament/": {
+    "embeddable": false,
+    "reason": "http_error",
+    "status": 403,
+    "final_url": "https://play.liyue.io/filament/",
+    "checked_at": "2026-12-01T01:09:31.417Z",
     "origin": null,
     "login_required": false
   },
