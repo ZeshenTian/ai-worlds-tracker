@@ -2242,7 +2242,7 @@
   },
   {
     "world_id": "world-74153cb41a68279003c42645",
-    "x_likes": 120,
+    "x_likes": 193,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -2303,7 +2303,7 @@
   },
   {
     "world_id": "world-8fc1318daf0ac8077065c549",
-    "x_likes": 1348,
+    "x_likes": 2702,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -11122,7 +11122,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2368,
-    "github_stars": 289,
+    "github_stars": 292,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
