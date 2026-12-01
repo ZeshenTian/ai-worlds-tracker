@@ -1580,7 +1580,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-01T01:43:37.394Z",
+    "checked_at": "2026-12-01T11:12:31.454Z",
     "origin": null,
     "login_required": false
   },
@@ -2873,7 +2873,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-01T01:43:37.587Z",
+    "checked_at": "2026-12-01T11:12:31.923Z",
     "origin": null,
     "login_required": false
   },
@@ -5652,6 +5652,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://www.bilibili.com/toy/my-slippergame/index.html": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://www.bilibili.com/toy/my-slippergame/index.html",
+    "checked_at": "2026-12-01T11:12:31.761Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://www.jaclynkonzelmann.com/side-projects/astrolabe-chamber/": {
     "embeddable": true,
     "reason": "allowed",
@@ -5892,6 +5901,15 @@
     "status": 200,
     "final_url": "https://yfarmx.com/play/island-orchestra/",
     "checked_at": "2026-11-25T12:53:16.246Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://youart.ai/share/pages/Y6BBUpzdCmmzg_YzYFfsjw": {
+    "embeddable": false,
+    "reason": "x_frame_options",
+    "status": 200,
+    "final_url": "https://youart.ai/share/pages/Y6BBUpzdCmmzg_YzYFfsjw",
+    "checked_at": "2026-12-01T11:12:31.720Z",
     "origin": null,
     "login_required": false
   },

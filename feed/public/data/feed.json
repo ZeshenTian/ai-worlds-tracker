@@ -1,5 +1,81 @@
 [
   {
+    "world_id": "world-7c0a3fd487d343926e9d6435",
+    "x_likes": 15,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "啪！拖鞋俱乐部",
+    "title_en": "Pa! Slipper Club",
+    "author": "@yyyole",
+    "author_en": "@yyyole",
+    "theme_category": "other",
+    "models_used": [
+      "Codex"
+    ],
+    "models_used_en": [
+      "Codex"
+    ],
+    "primary_model": "Codex",
+    "model_family": "GPT",
+    "model_families": [
+      "GPT"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "Web Audio",
+      "glTF (GLB)",
+      "Bilibili Toy"
+    ],
+    "tech_stack_en": [
+      "Three.js",
+      "Web Audio",
+      "glTF (GLB)",
+      "Bilibili Toy"
+    ],
+    "generation_mode": "hybrid_pipeline",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://www.bilibili.com/toy/my-slippergame/index.html",
+    "external_demo_url": "https://www.bilibili.com/toy/my-slippergame/index.html",
+    "repo_url": null,
+    "original_post_url": "https://x.com/yyyole/status/2127409087319310787",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-7c0a3fd487d343926e9d6435-x.webp",
+    "summary_zh": "作者用 Codex + Three.js + Tripo 制作的网页解压小游戏，电脑和手机都能玩。3D 资产由 Tripo3D 生成场景、蟑螂和道具模型，以 GLB 格式接入 Three.js 并调整朝向、比例、材质和光照。玩法包含四个场景对应不同任务，快速、重甲、搬运工和虫王等敌人，以及金币、拖鞋升级和道具消耗系统；交互与特效有拖鞋范围命中、按住滑动喷雾、粘虫板碰撞检测、电球轨迹、范围伤害和眩晕效果；音效用 Web Audio 合成拍击、喷雾和电击，并处理手机触控、响应布局和渲染开销。游戏已部署到 B 站 Toy 平台，点开链接即可游玩。",
+    "summary_en": "A stress-relief web mini-game the author built with Codex + Three.js + Tripo, playable on both desktop and mobile. Tripo3D generated the scene, cockroach and item models, which were imported into Three.js as GLB with adjusted orientation, scale, materials and lighting. Gameplay covers four scenes with different tasks, enemies including fast, heavy-armored, carrier and bug-king types, plus coins, slipper upgrades and item consumption. Interactions and effects include slipper area hits, hold-and-drag spray, sticky-trap collision detection, electric-ball trajectories, area damage and stun. Web Audio synthesizes slap, spray and electric-shock sounds, with mobile touch, responsive layout and render-cost handling. The game is deployed on the Bilibili Toy platform and can be opened via link to play.",
+    "workflow_steps_zh": [
+      "用 Tripo3D 生成场景、蟑螂和道具模型，以 GLB 格式接入 Three.js，调整朝向、比例、材质和光照。",
+      "用 Codex 完善玩法系统：四个场景对应不同任务，加入快速、重甲、搬运工和虫王等敌人，串起金币、拖鞋升级和道具消耗。",
+      "实现交互与特效：拖鞋范围命中、按住滑动喷雾、粘虫板碰撞检测，以及电球轨迹、范围伤害和眩晕效果。",
+      "用 Web Audio 合成拍击、喷雾和电击音效，处理手机触控、响应式布局和渲染开销。",
+      "部署到 B 站 Toy 平台，电脑和手机点开链接即可游玩。"
+    ],
+    "workflow_steps_en": [
+      "Generate scene, cockroach and item models with Tripo3D, import them into Three.js as GLB, and adjust orientation, scale, materials and lighting.",
+      "Use Codex to build out gameplay: four scenes with different tasks, fast, heavy-armored, carrier and bug-king enemies, linked to coins, slipper upgrades and item consumption.",
+      "Implement interactions and effects: slipper area hits, hold-and-drag spray, sticky-trap collision detection, electric-ball trajectories, area damage and stun.",
+      "Synthesize slap, spray and electric-shock sounds with Web Audio, and handle mobile touch, responsive layout and render cost.",
+      "Deploy to the Bilibili Toy platform so the link can be opened and played on desktop and mobile."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "最近用Codex+Three.js+Tripo做了一款解压小游戏，",
+      "3D 资产：用 Tripo3D 生成场景、蟑螂和道具模型，以 GLB 格式接入 Three.js，调整朝向、比例、材质和光照。",
+      "玩法系统：四个场景对应不同任务，加入快速、重甲、搬运工和虫王等敌人，再串起金币、拖鞋升级和道具消耗。",
+      "交互与特效：拖鞋范围命中、按住滑动喷雾、粘虫板碰撞检测，以及电球轨迹、范围伤害和眩晕效果。",
+      "声音与适配：用 Web Audio 合成拍击、喷雾和电击音效，处理手机触控、响应式布局和渲染开销。",
+      "整个游戏已经部署到了B站Toy平台！\n随时点开链接就能玩：",
+      "啪！拖鞋俱乐部",
+      "https://www.bilibili.com/toy/my-slippergame/index.html"
+    ],
+    "first_seen_at": "2026-12-01T11:11:52+00:00",
+    "published_at": "2026-11-30T14:27:06+00:00",
+    "feed_added_on": "2026-12-01"
+  },
+  {
     "world_id": "world-e5ac6f3d270cd41d2fb09058",
     "x_likes": 123,
     "github_stars": null,
@@ -4175,7 +4251,7 @@
   {
     "world_id": "world-6cccce084cd5db99acf860e0",
     "x_likes": 0,
-    "github_stars": 5,
+    "github_stars": 6,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Dustfall",
@@ -7281,7 +7357,7 @@
   {
     "world_id": "world-f93d3e356f7e05a92902ac46",
     "x_likes": 0,
-    "github_stars": 127,
+    "github_stars": 129,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "SUBLEVEL 07",
@@ -11122,7 +11198,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2368,
-    "github_stars": 292,
+    "github_stars": 298,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
