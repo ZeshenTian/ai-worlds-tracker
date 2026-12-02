@@ -41,12 +41,16 @@ export function Shell({
         });
         if (!response.ok) return;
         const release = await response.json();
+        if (typeof release !== "object" || release === null ||
+          !("format" in release) || release.format !== 1 ||
+          !("catalogUpdatedAt" in release) || typeof release.catalogUpdatedAt !== "string") return;
+        const version = "version" in release && typeof release.version === "string" ? release.version : "";
         const current = Date.parse(meta.last_updated_at);
         const incoming = Date.parse(release.catalogUpdatedAt);
-        const versionChanged = typeof release.version === "string" && /^[a-f0-9]{64}$/.test(release.version)
-          && loadedVersion && release.version !== loadedVersion;
-        if (release.format === 1 && (incoming > current || (incoming === current && versionChanged))) {
-          const target = release.version || release.catalogUpdatedAt;
+        const versionChanged = /^[a-f0-9]{64}$/.test(version)
+          && loadedVersion && version !== loadedVersion;
+        if (incoming > current || (incoming === current && versionChanged)) {
+          const target = version || release.catalogUpdatedAt;
           const [lastTarget, lastTime] = (sessionStorage.getItem("atlas:refresh-version") ?? "").split("|");
           if (lastTarget === target && Date.now() - Number(lastTime) < 15_000) return;
           sessionStorage.setItem("atlas:refresh-version", target + "|" + Date.now());

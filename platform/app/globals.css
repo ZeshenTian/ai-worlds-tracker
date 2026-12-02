@@ -223,3 +223,21 @@ footer {
 .group button {min-height: 32px; font-weight: 500; transition: background-color .15s, border-color .15s;}
 .group button[aria-pressed=true] {background: #23483f; border-color: #23483f;}
 .group b {color: #545d58;}
+
+.filter-toggle { display: none; }
+.more-filters { display: grid; gap: 8px; min-width: 0; }
+@media (max-width: 639px), (hover: none) and (pointer: coarse) {
+  .wb-kbd, .wb-kbd-btn { display: none !important; }
+}
+@media (max-width: 639px) {
+  header { padding: 8px 14px; }
+  .catalog { padding: 8px 14px 20px; }
+  .catalog h1 { margin: 8px 0; font-size: 26px; }
+  .toolbar { gap: 4px; }
+  .toolbar .group b { min-width: auto; }
+  .filter-toggle { display: block; justify-self: start; }
+  .more-filters { background: #f6f8f7; border-radius: 12px; padding: 8px; }
+  .more-filters[data-open=false] { display: none; }
+  .results { margin: 10px 0; padding-top: 8px; }
+  footer { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+}

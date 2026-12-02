@@ -38,6 +38,7 @@ export function WorldCatalog() {
   const [lang] = useLang(),
     en = lang === "en",
     base = useFeedBase();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [mode, setMode] = useState<Mode>("all");
   const [query, Q] = useState(""),
     [model, M] = useState(""),
@@ -164,6 +165,7 @@ export function WorldCatalog() {
       </div>
     );
   }
+  const activeFilters = [model, theme, stack].filter(Boolean).length;
   return (
     <section className="catalog">
       <h1>{en ? "Explore worlds" : "探索世界"}</h1>
@@ -191,30 +193,36 @@ export function WorldCatalog() {
             </button>
           ))}
         </div>
-        {group(
-          en ? "Model" : "模型",
-          ["", "Claude", "GPT", "Gemini", "Other"],
-          model,
-          M,
-          (k) => (k === "Other" && !en ? "其他" : k || (en ? "All" : "全部")),
-          modelCounts,
-        )}
-        {group(
-          en ? "Theme" : "主题",
-          ["", ...Object.keys(themes).filter((k) => k !== "other")],
-          theme,
-          T,
-          (k) => (k ? themeLabel(k, lang) : en ? "All" : "全部"),
-          themeCounts,
-        )}
-        {group(
-          en ? "Stack" : "技术栈",
-          ["", ...stacks],
-          stack,
-          K,
-          (k) => k || (en ? "All" : "全部"),
-          stackCounts,
-        )}
+        <button className="filter-toggle" aria-expanded={filtersOpen} aria-controls="more-filters"
+          onClick={() => setFiltersOpen(!filtersOpen)}>
+          {en ? "Filters" : "筛选"}{activeFilters > 0 && ` (${activeFilters})`} {filtersOpen ? "▴" : "▾"}
+        </button>
+        <div id="more-filters" className="more-filters" data-open={filtersOpen}>
+          {group(
+            en ? "Model" : "模型",
+            ["", "Claude", "GPT", "Gemini", "Other"],
+            model,
+            M,
+            (k) => (k === "Other" && !en ? "其他" : k || (en ? "All" : "全部")),
+            modelCounts,
+          )}
+          {group(
+            en ? "Theme" : "主题",
+            ["", ...Object.keys(themes).filter((k) => k !== "other")],
+            theme,
+            T,
+            (k) => (k ? themeLabel(k, lang) : en ? "All" : "全部"),
+            themeCounts,
+          )}
+          {group(
+            en ? "Stack" : "技术栈",
+            ["", ...stacks],
+            stack,
+            K,
+            (k) => k || (en ? "All" : "全部"),
+            stackCounts,
+          )}
+        </div>
       </section>
       <div className="results">
         <strong>
