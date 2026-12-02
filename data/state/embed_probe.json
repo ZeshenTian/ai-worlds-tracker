@@ -1580,7 +1580,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-01T11:12:31.454Z",
+    "checked_at": "2026-12-02T01:46:07.871Z",
     "origin": null,
     "login_required": false
   },
@@ -2873,7 +2873,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-01T11:12:31.923Z",
+    "checked_at": "2026-12-02T01:46:08.321Z",
     "origin": null,
     "login_required": false
   },
@@ -3264,6 +3264,15 @@
     "status": 200,
     "final_url": "https://sam1983aing.github.io/senna-800kg/",
     "checked_at": "2026-11-25T12:53:14.260Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://samg-coder.github.io/PATC": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://samg-coder.github.io/PATC/",
+    "checked_at": "2026-12-02T01:46:07.912Z",
     "origin": null,
     "login_required": false
   },
@@ -5649,6 +5658,15 @@
     "status": 200,
     "final_url": "https://www.aigameshare.com/games/wok-for-two",
     "checked_at": "2026-11-24T15:07:02.572Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://www.bilibili.com/toy/OYKqGRRkpO1TqXwu/index.html": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://www.bilibili.com/toy/OYKqGRRkpO1TqXwu/index.html",
+    "checked_at": "2026-12-02T01:46:08.179Z",
     "origin": null,
     "login_required": false
   },

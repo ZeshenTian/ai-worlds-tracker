@@ -1,5 +1,171 @@
 [
   {
+    "world_id": "world-2bd672158f130dd639cd2632",
+    "x_likes": 45,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "赛博狗",
+    "title_en": "Cyber Dog (Puppy-Raising Game)",
+    "author": "@x_sanjin",
+    "author_en": "@x_sanjin",
+    "theme_category": "other",
+    "models_used": [
+      "Codex"
+    ],
+    "models_used_en": [
+      "Codex"
+    ],
+    "primary_model": "Codex",
+    "model_family": "GPT",
+    "model_families": [
+      "GPT"
+    ],
+    "tech_stack": [
+      "Three.js"
+    ],
+    "tech_stack_en": [
+      "Three.js"
+    ],
+    "generation_mode": "iterative_chat",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://www.bilibili.com/toy/OYKqGRRkpO1TqXwu/index.html",
+    "external_demo_url": "https://www.bilibili.com/toy/OYKqGRRkpO1TqXwu/index.html",
+    "repo_url": null,
+    "original_post_url": "https://x.com/x_sanjin/status/2127722381078855974",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-2bd672158f130dd639cd2632-x.webp",
+    "summary_zh": "作者用 Codex 和 Three.js 边聊边做的养狗小游戏《赛博狗》。玩家可领养喜欢的小狗，在小屋里喂食、洗澡、陪它玩并看它长大；用游戏中获得的金币购买家具和用品布置房间，还能带小狗玩接球、挑战公园障碍赛、外出探索并留下照片。游戏已提交 B 站 Toy，并发布了实机演示视频。",
+    "summary_en": "Cyber Dog is a puppy-raising mini-game the author built while chatting with Codex, using Three.js. Players adopt a puppy, feed it, bathe it, play with it and watch it grow inside its little house; coins earned in the game buy furniture and supplies to decorate the room, and the dog can play fetch, take on a park obstacle course, and go out exploring to take photos. The game has been submitted to Bilibili Toy, with a gameplay demo video published.",
+    "workflow_steps_zh": [
+      "从想养一只陪伴自己的小狗的想法出发，与 Codex 边聊边做。",
+      "用 Codex 和 Three.js 搭建小狗的家（小屋场景）。",
+      "加入领养、喂食、洗澡、陪玩和成长等日常养成玩法。",
+      "加入金币购买家具用品、自行布置房间，以及接球、公园障碍赛、外出探索拍照。",
+      "对画风、小狗外形、动作和玩法反复修改多个版本。",
+      "提交 B 站 Toy，并发布游戏实机演示视频。"
+    ],
+    "workflow_steps_en": [
+      "Started from the idea of raising a puppy for companionship and built it while chatting with Codex.",
+      "Used Codex and Three.js to build the puppy's home (the little house scene).",
+      "Added daily care gameplay: adopting, feeding, bathing, playing and growing up.",
+      "Added spending earned coins on furniture and supplies to decorate the room, plus fetch, a park obstacle course, and going out exploring to take photos.",
+      "Iterated through many versions of the art style, the puppy's look, its animations and the gameplay.",
+      "Submitted the game to Bilibili Toy and published a gameplay demo video."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "最近用 Codex 和 Three.js 做了一款养狗小游戏，叫《赛博狗》",
+      "最开始我只是想养一只可以陪伴自己的小狗，后来和 Codex 边聊边做，慢慢给它建了一个家",
+      "给小狗准备了一间温暖的小屋，你可以领养喜欢的小狗，给它喂食、洗澡、陪它玩，看着它慢慢长大",
+      "除了日常养成，还可以用游戏里获得的金币购买家具和用品，自己布置房间；也能带小狗玩接球、挑战公园障碍赛，出门探索并留下照片",
+      "从最初的想法到现在，画风、小狗的样子、动作和玩法都改了好多版",
+      "目前游戏已经提交 B 站 Toy ，先给大家看看演示",
+      "🎮 Toy 游戏入口：https://t.co/e5EvI9sddD",
+      "赛博狗 · 方块小屋版",
+      "点击小狗发出指令，点击地面走过去 ✨",
+      "◀左右移动 · 跳过栏杆▶跳跃 ↑",
+      "一个不会做游戏的普通人，和 AI 聊着聊着，做出了一款养狗游戏🐶"
+    ],
+    "first_seen_at": "2026-12-02T01:45:25+00:00",
+    "published_at": "2026-12-01T11:12:01+00:00",
+    "feed_added_on": "2026-12-02"
+  },
+  {
+    "world_id": "world-4ad90dd3bfa0b126cf2e8848",
+    "x_likes": 107,
+    "github_stars": 4,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "PATC：程序化 ASCII 路径追踪世界",
+    "title_en": "PATC — Procedural ASCII Path Tracing",
+    "author": "@SamGCoder",
+    "author_en": "@SamGCoder",
+    "theme_category": "nature_ecosystem",
+    "models_used": [
+      "Claude"
+    ],
+    "models_used_en": [
+      "Claude"
+    ],
+    "primary_model": "Claude",
+    "model_family": "Claude",
+    "model_families": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "Rust",
+      "WebGPU",
+      "WGSL",
+      "WebAssembly",
+      "wgpu",
+      "naga",
+      "wasm-bindgen",
+      "rayon",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
+    "tech_stack_en": [
+      "Rust",
+      "WebGPU",
+      "WGSL",
+      "WebAssembly",
+      "wgpu",
+      "naga",
+      "wasm-bindgen",
+      "rayon",
+      "GitHub Actions",
+      "GitHub Pages"
+    ],
+    "generation_mode": "unknown",
+    "is_open_source": true,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://samg-coder.github.io/PATC/",
+    "external_demo_url": "https://samg-coder.github.io/PATC",
+    "repo_url": "https://github.com/samg-coder/patc",
+    "original_post_url": "https://x.com/SamGCoder/status/2127657160050164055",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-4ad90dd3bfa0b126cf2e8848-x.webp",
+    "summary_zh": "PATC 是运行在浏览器中的实时 ASCII 路径追踪世界：帧缓冲就是 ASCII 字符网格，每个字符一条光线，用 Rust + WebGPU 渲染太阳、天空与反弹光。地形移植自 SmartImposter 的构造抬升 + 河流侵蚀模拟（144 km 宽、2300 m 山峰），带河流与 8 个生物群系；近处树木是 Quixel Megaplant 真实网格烘焙的体素“ASCII 模型”，远处使用 SmartImposter 视差 impostor。作者称由 Claude 编写，代码以 MIT 许可发布，访客可用 WASD 飞行或行走、切换生物群系进行探索。",
+    "summary_en": "PATC is a real-time ASCII path-traced world running in the browser: the framebuffer is a grid of ASCII cells, one ray per character, rendered with Rust + WebGPU including sun, sky and bounce light. The terrain is ported from SmartImposter's tectonic-uplift + stream-power erosion simulation (144 km wide, 2300 m summits) with rivers and 8 biomes; nearby trees are voxel \"ASCII models\" baked from real Quixel Megaplant meshes and distant ones use SmartImposter parallax impostors. The author says Claude built it, the code is released under the MIT License, and visitors can fly or walk with WASD and switch biomes.",
+    "workflow_steps_zh": [
+      "让 Claude 编写 ASCII 路径追踪器：ASCII 网格即帧缓冲，每个字符一条光线，在 GPU 上转成字形。",
+      "移植 SmartImposter 的构造抬升 + 河流侵蚀模拟生成地形（144 km 宽、2300 m 山峰）、河流与 8 个生物群系。",
+      "把 Quixel Megaplant 真实树木网格烘焙为体素“ASCII 模型”，远处改用 SmartImposter 视差 impostor，并在 12 m 过渡带内溶解。",
+      "用 Rust + WebGPU/WGSL 实现 SVGF 式降噪、TAA、MSAA 与抗锯齿。",
+      "通过 GitHub Actions 用 naga 校验 WGSL 着色器、构建原生渲染器与 WASM 版本，并部署到 GitHub Pages。"
+    ],
+    "workflow_steps_en": [
+      "Had Claude write the ASCII path tracer: the ASCII grid is the framebuffer, one ray per character, turned into glyphs on the GPU.",
+      "Ported SmartImposter's tectonic-uplift + stream-power erosion simulation to generate the terrain (144 km wide, 2300 m summits), rivers and 8 biomes.",
+      "Baked real Quixel Megaplant tree meshes into voxel \"ASCII models\", switched to SmartImposter parallax impostors at distance, dissolving over a 12 m band.",
+      "Implemented SVGF-style denoising, TAA, MSAA and anti-aliasing in Rust + WebGPU/WGSL.",
+      "Used GitHub Actions to validate WGSL shaders with naga, build the native renderer and the WASM build, and deploy to GitHub Pages."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "Got claude to make an ascii path tracer that supports my smartimposter system",
+      "every character is a ray. real tree meshes (Voxel), impostors for the far ones, eroded terrain, 8 biomes. runs in the browser",
+      "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+      "**A real-time path tracer whose framebuffer is a grid of ASCII cells.**",
+      "`W A S D` move `Q / E` down / up `Shift` fast `drag · click` look (click locks the mouse, Esc frees it) `C` walk / fly `G` auto glide `N` next biome",
+      "Needs a WebGPU browser: desktop Chrome or Edge 113+, or Safari 26+. The first biome downloads ~40 MB.",
+      "The code is released under the [MIT License](https://github.com/SamG-Coder/PATC/blob/main/LICENSE).",
+      "- name: Validate every WGSL shader (naga)",
+      "- name: Build the WASM renderer",
+      "GitHub SPDX: MIT",
+      "real tree meshes (Voxel), impostors for the far ones, eroded terrain, 8 biomes."
+    ],
+    "first_seen_at": "2026-12-02T01:45:25+00:00",
+    "published_at": "2026-12-01T06:52:51+00:00",
+    "feed_added_on": "2026-12-02"
+  },
+  {
     "world_id": "world-7c0a3fd487d343926e9d6435",
     "x_likes": 15,
     "github_stars": null,
@@ -2183,7 +2349,7 @@
   {
     "world_id": "world-17f9dd4d3b111ad1cae75aa2",
     "x_likes": 1042,
-    "github_stars": 358,
+    "github_stars": 359,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Three.js Particle Fluids",
@@ -5456,7 +5622,7 @@
   },
   {
     "world_id": "world-156b5b1afc4e54b271870bc2",
-    "x_likes": 1492,
+    "x_likes": 1493,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -7884,7 +8050,7 @@
   },
   {
     "world_id": "world-3b6ae35385a71046a80a603a",
-    "x_likes": 1009,
+    "x_likes": 1016,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -11197,8 +11363,8 @@
   },
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
-    "x_likes": 2368,
-    "github_stars": 298,
+    "x_likes": 2434,
+    "github_stars": 309,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
