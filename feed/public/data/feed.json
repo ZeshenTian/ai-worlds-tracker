@@ -1,5 +1,150 @@
 [
   {
+    "world_id": "world-ec95b2762f4e55bc2849ae97",
+    "x_likes": 59,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "挪威峡湾无尽飞行",
+    "title_en": "Endless Norwegian Fjord Flight",
+    "author": "@prasenx",
+    "author_en": "@prasenx",
+    "theme_category": "nature_ecosystem",
+    "models_used": [
+      "Claude"
+    ],
+    "models_used_en": [
+      "Claude"
+    ],
+    "primary_model": "Claude",
+    "model_family": "Claude",
+    "model_families": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGPU",
+      "WebGL2"
+    ],
+    "tech_stack_en": [
+      "Three.js",
+      "WebGPU",
+      "WebGL2"
+    ],
+    "generation_mode": "one_shot",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://starknightt.github.io/fjord-flight/",
+    "external_demo_url": "https://starknightt.github.io/fjord-flight",
+    "repo_url": null,
+    "original_post_url": "https://x.com/prasenx/status/2128120992493166951",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-ec95b2762f4e55bc2849ae97-x.webp",
+    "summary_zh": "作者称在 Claude Code 中被路由到 sonnet next，要求它用 three.js 做一个穿越挪威峡湾的无尽飞行场景，并说明没有使用图片和 3D 模型，全部由代码生成。在线页面显示操作提示：C 切换导演视角、1–5 号摄像机、鼠标控制视角、W/S 调节速度；页面同时提示需要 WebGPU，若不可用则 three.js 回退到 WebGL2。未披露成本与生成时间，也未提供仓库或许可证信息。",
+    "summary_en": "The author says they were routed to sonnet next in Claude Code and asked it for an endless flight through the Norwegian fjords in three.js, stating no images and no 3D models were used, all code. The live page shows control hints: C for director view, cameras 1–5, mouse looks, W/S for speed; it also states the fjord needs WebGPU and that three.js falls back to WebGL2 when WebGPU is unavailable. Cost and generation time are not disclosed, and no repository or license information is given.",
+    "workflow_steps_zh": [
+      "作者在 Claude Code 中被路由到 sonnet next。",
+      "提出请求：用 three.js 制作穿越挪威峡湾的无尽飞行。",
+      "据作者说明，不使用图片与 3D 模型，场景全部由代码生成。",
+      "提供 github.io 在线演示，页面标注 C 导演视角、1–5 摄像机、鼠标看向、W/S 调速。",
+      "页面提示需要 WebGPU；WebGPU 不可用时 three.js 回退到 WebGL2，建议使用开启硬件加速的新版 Chrome 或 Edge。"
+    ],
+    "workflow_steps_en": [
+      "The author was routed to sonnet next in Claude Code.",
+      "They asked it for an endless flight through the Norwegian fjords in three.js.",
+      "According to the author, no images and no 3D models were used; the scene is all code.",
+      "A github.io live demo is provided, with the page listing C director view, cameras 1–5, mouse looks, and W/S speed.",
+      "The page states WebGPU is needed; when WebGPU is unavailable three.js falls back to WebGL2, and it recommends a current Chrome or Edge with hardware acceleration on."
+    ],
+    "skills_zh": [
+      "an endless flight through the norwegian fjords in three.js"
+    ],
+    "skills_en": [
+      "an endless flight through the norwegian fjords in three.js"
+    ],
+    "evidence_quotes": [
+      "a claude sonnet model made all of this",
+      "got routed to sonnet next in claude code yesterday, right before it went away. asked it for an endless flight through the norwegian fjords in three.js",
+      "no images. no 3d models. all code",
+      "WebGPU is not available: three.js fell back to WebGL2. Use a current Chrome or Edge with hardware acceleration on.",
+      "asked it for an endless flight through the norwegian fjords in three.js"
+    ],
+    "first_seen_at": "2026-12-02T18:19:56+00:00",
+    "published_at": "2026-12-02T13:35:57+00:00",
+    "feed_added_on": "2026-12-03"
+  },
+  {
+    "world_id": "world-1a089c4233fa89e6923ee768",
+    "x_likes": 64,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "日落海景大平房漫游",
+    "title_en": "Sunset Sea-View Bungalow Walkthrough",
+    "author": "@krienknight",
+    "author_en": "@krienknight",
+    "theme_category": "other",
+    "models_used": [
+      "Claude Fable 5.2"
+    ],
+    "models_used_en": [
+      "Claude Fable 5.2"
+    ],
+    "primary_model": "Claude Fable 5.2",
+    "model_family": "Claude",
+    "model_families": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "YouArt Desktop"
+    ],
+    "tech_stack_en": [
+      "YouArt Desktop"
+    ],
+    "generation_mode": "one_shot",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://youart.ai/zh/canvas/c94c92c6-7341-41e2-ab17-c2dced9b08c5",
+    "external_demo_url": "https://youart.ai/zh/canvas/c94c92c6-7341-41e2-ab17-c2dced9b08c5",
+    "repo_url": null,
+    "original_post_url": "https://x.com/krienknight/status/2127291563747504610",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-1a089c4233fa89e6923ee768-x.webp",
+    "summary_zh": "作者以 X 上一条 3D 户型图帖子为灵感，全程在 YouArt Desktop 中完成、未开建模软件也未写代码：把原帖直接交给 Fable 5.2，要求保留“实时联动小地图”并把窗外换成整片日落海景，生成可在浏览器里漫游的海景大平房。访客可穿过木质玄关进客厅、绕过沙发看到整片海湾、转身看到夕阳照亮的厨房中岛。作者公开了只读作品画布，内含 Prompt 与生成步骤；未披露生成成本与耗时。",
+    "summary_en": "Inspired by a 3D floor-plan post on X, the author built everything inside YouArt Desktop without opening modeling software or writing code: the original post was handed to Fable 5.2 with instructions to keep the real-time linked minimap and replace the window view with a full sunset seascape, producing a sea-view bungalow walkable in the browser. Visitors can pass through the wooden entryway into the living room, walk around the sofa to see the whole bay, and turn around to see the sunset lighting the kitchen island. The author shared a read-only work canvas containing the prompt and generation steps; cost and generation time are not disclosed.",
+    "workflow_steps_zh": [
+      "以 X 上一条 3D 户型图帖子为灵感，把原帖直接丢给 Fable 5.2。",
+      "要求保留原帖“实时联动小地图”的交互。",
+      "要求把窗外换成整片日落海景。",
+      "全程在 YouArt Desktop 内完成，没开建模软件，也没写一行代码。",
+      "产出可在浏览器中直接漫游的海景房，并公开支持只读查看的作品画布（含 Prompt 和生成步骤）。"
+    ],
+    "workflow_steps_en": [
+      "Took a 3D floor-plan post on X as inspiration and handed the original post directly to Fable 5.2.",
+      "Asked it to keep the original post's real-time linked minimap interaction.",
+      "Asked it to replace the view outside the windows with a full sunset seascape.",
+      "Did everything inside YouArt Desktop, without opening modeling software or writing a single line of code.",
+      "Produced a sea-view home walkable directly in the browser and published a read-only work canvas containing the prompt and generation steps."
+    ],
+    "skills_zh": [
+      "作者转述的指令：保留“实时联动小地图”的灵魂，再顺手给窗外换上一整片日落海景（完整 Prompt 在只读作品画布内）"
+    ],
+    "skills_en": [],
+    "evidence_quotes": [
+      "全程没开建模软件，也没写一行代码，全在 YouArt Desktop 里搞定：直接把原帖丢给 Fable 5.2，让它保留“实时联动小地图”的灵魂，再顺手给窗外换上一整片日落海景，这套能直接逛的海景房就出来了。",
+      "穿过木质玄关进客厅，绕过沙发一抬头，一整片海湾瞬间铺开；转个身，夕阳刚好把厨房中岛镀上一层暖光。",
+      "虽然现实里还买不起，但至少可以先在浏览器里免费“云入住”",
+      "🎨 完整作品画布（Prompt 和生成步骤都在里面，支持只读查看）：https://t.co/8dScZ3PHGI",
+      "我做了一套 3D 海景大平房，灵感来自 x上的一个的 3D 户型图。",
+      "以后看房软件里的户型图要是都能这样逛，就算不买房，我也能当成开放世界游戏刷一下午。"
+    ],
+    "first_seen_at": "2026-12-02T18:19:56+00:00",
+    "published_at": "2026-11-30T06:40:06+00:00",
+    "feed_added_on": "2026-12-03"
+  },
+  {
     "world_id": "world-b3b548c1677928ce08db72df",
     "x_likes": 19,
     "github_stars": null,
@@ -6924,7 +7069,7 @@
   {
     "world_id": "world-f0d978184396528c408b745d",
     "x_likes": 0,
-    "github_stars": 0,
+    "github_stars": 1,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "ひつじが いっぴき ― 牧羊犬コロの一日",
@@ -7760,7 +7905,7 @@
     "repo_url": null,
     "original_post_url": "https://x.com/kevin_t_ngo/status/2125119969109418333",
     "preview_video_url": null,
-    "thumbnail_url": "/thumbnails/world-71b800bc37180ea9f2419a7e.webp",
+    "thumbnail_url": "/thumbnails/world-71b800bc37180ea9f2419a7e-x.webp",
     "summary_zh": "在森林公路上布置防御塔，阻挡来袭怪物。",
     "summary_en": "Defend the forest road by placing towers against incoming monsters.",
     "workflow_steps_zh": [
@@ -11437,7 +11582,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2434,
-    "github_stars": 315,
+    "github_stars": 319,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",

@@ -715,6 +715,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://benchmarks.zzz.link/drifting-game/2026-11-30/": {
+    "embeddable": false,
+    "reason": "x_frame_options",
+    "status": 200,
+    "final_url": "https://benchmarks.zzz.link/drifting-game/2026-11-30/",
+    "checked_at": "2026-12-02T18:21:03.291Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://bennoske.itch.io/denkotei": {
     "embeddable": false,
     "reason": "frame_ancestors",
@@ -1071,6 +1080,13 @@
     "embeddable": false,
     "reason": "login_wall",
     "checked_at": "2026-11-24T15:05:12.490Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://claude.ai/artifact/Nt5GbWMBecG8HA28Xw5qTD": {
+    "embeddable": false,
+    "reason": "login_wall",
+    "checked_at": "2026-12-02T18:21:02.893Z",
     "origin": null,
     "login_required": false
   },
@@ -1580,7 +1596,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-02T09:27:58.970Z",
+    "checked_at": "2026-12-02T18:21:03.170Z",
     "origin": null,
     "login_required": false
   },
@@ -2873,7 +2889,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-02T09:27:59.300Z",
+    "checked_at": "2026-12-02T18:21:03.645Z",
     "origin": null,
     "login_required": false
   },
@@ -3606,6 +3622,15 @@
     "status": 200,
     "final_url": "https://stadium-elite.mindblown.ai/",
     "checked_at": "2026-11-24T15:06:13.847Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://starknightt.github.io/fjord-flight": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://starknightt.github.io/fjord-flight/",
+    "checked_at": "2026-12-02T18:21:03.153Z",
     "origin": null,
     "login_required": false
   },
@@ -5937,6 +5962,15 @@
     "status": 200,
     "final_url": "https://youart.ai/share/pages/Y6BBUpzdCmmzg_YzYFfsjw",
     "checked_at": "2026-12-01T11:12:31.720Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://youart.ai/zh/canvas/c94c92c6-7341-41e2-ab17-c2dced9b08c5": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://youart.ai/zh/canvas/c94c92c6-7341-41e2-ab17-c2dced9b08c5",
+    "checked_at": "2026-12-02T18:21:03.377Z",
     "origin": null,
     "login_required": false
   },
