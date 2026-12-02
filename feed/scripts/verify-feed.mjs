@@ -181,6 +181,12 @@ try {
       await snapshot(atlas);
       await p.evaluate(() => localStorage.setItem("atlas-lang", "zh"));
       await p.reload({ waitUntil: "domcontentloaded" });
+      if (width < 640) {
+        const toggle = p.locator(".filter-toggle");
+        await toggle.click();
+        await p.locator("#more-filters").waitFor();
+        await toggle.click();
+      }
       const search = p.locator("#wb-global-search");
       await search.fill("nonexistent-release-probe-72391");
       await p.waitForFunction(() => document.querySelector("[data-tab=all] .facet-count")?.textContent === "0");

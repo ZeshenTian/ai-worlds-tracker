@@ -1,4 +1,5 @@
 "use client";
+import { useHydrated } from "@/lib/use-hydrated";
 import { useState, useEffect, useMemo } from "react";
 import { copy, useLang } from "@/lib/i18n";
 import {
@@ -35,6 +36,7 @@ function tally(rows: World[], values: (world: World) => string[]) {
   return counts;
 }
 export function WorldCatalog() {
+  const filtersReady = useHydrated();
   const [lang] = useLang(),
     en = lang === "en",
     base = useFeedBase();
@@ -193,7 +195,7 @@ export function WorldCatalog() {
             </button>
           ))}
         </div>
-        <button className="filter-toggle" aria-expanded={filtersOpen} aria-controls="more-filters"
+        <button className="filter-toggle" disabled={!filtersReady} aria-expanded={filtersOpen} aria-controls="more-filters"
           onClick={() => setFiltersOpen(!filtersOpen)}>
           {en ? "Filters" : "筛选"}{activeFilters > 0 && ` (${activeFilters})`} {filtersOpen ? "▴" : "▾"}
         </button>
