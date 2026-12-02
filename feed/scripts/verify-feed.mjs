@@ -1,27 +1,20 @@
 // Run against the built Atlas and WorldFeed served at the specified local URLs.
 import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
-import { homedir } from "node:os";
+import { chromium } from "playwright-core";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
 import { root } from "./paths.mjs";
 
-const helper =
-  process.env.TEST_BROWSER_HELPER ||
-  join(homedir(), "Projects/ciw-sdk/scripts/test-browser.mjs");
-const headless = process.argv.includes("--headless");
-const browser = headless
-  ? await (
-      await import("playwright-core")
-    ).chromium.launch({ channel: "chrome", headless: true })
-  : null;
-const context = browser ? await browser.newContext() : null;
-const openTestTab = context
-  ? async () => {
-      const page = await context.newPage();
-      return { page, windowId: "headless", close: () => page.close() };
-    }
-  : (await import(pathToFileURL(helper))).openTestTab;
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const openTestTab = async (width, height) => {
+  const page = await browser.newPage({
+    viewport: { width, height },
+    hasTouch: width < 640,
+    isMobile: width < 640,
+  });
+  return { page, windowId: "headless", close: () => page.close() };
+};
+await mkdir(join(root, "artifacts"), { recursive: true });
 const atlas = process.env.TEST_ATLAS_URL || "http://127.0.0.1:8870";
 const feed = process.env.TEST_FEED_URL || "http://127.0.0.1:8871";
 const json = async (p) => JSON.parse(await readFile(join(root, p), "utf8"));
@@ -70,13 +63,82 @@ assert.deepEqual(
       a.world_id.localeCompare(b.world_id),
   ),
 );
+async function verifyMobileFeed(p, width, height) {
+  const url = id => feed + "/?w=" + id;
+  const slide = p.locator('.slide[aria-current="location"]');
+  async function at(item) {
+    await p.waitForURL(url(item.world_id));
+    await p.waitForFunction(id => {
+      const selected = document.querySelector('.slide[aria-current="location"]');
+      return selected?.dataset.world === id && Math.abs(selected.getBoundingClientRect().top) < 2;
+    }, item.world_id);
+  }
+  async function swipe(direction) {
+    const cdp = await p.context().newCDPSession(p);
+    try {
+      const y = height * (direction < 0 ? 0.84 : 0.16);
+      const dy = direction * height * 0.68;
+      for (let i = 0; i <= 8; i++) {
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: i ? "touchMove" : "touchStart",
+          touchPoints: [{ x: width / 2, y: y + dy * i / 8 }],
+        });
+        await p.waitForTimeout(25);
+      }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    } finally { await cdp.detach(); }
+  }
+  await p.goto(url(first.world_id));
+  await at(first);
+  assert.equal(await p.locator("iframe").count(), 0);
+  assert.ok(await p.locator(".slide-info").count() <= 5);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth === innerWidth &&
+    [...document.querySelectorAll(".feed-head > *")].every(e => e.scrollWidth <= e.clientWidth + 1)));
+  assert.ok(await slide.locator(".play-live,.thumb-rail button,.thumb-rail a").evaluateAll(controls =>
+    controls.every(e => {
+      const r = e.getBoundingClientRect();
+      return r.width >= 44 && r.height >= 44 && r.bottom <= innerHeight - 48;
+    })));
+  await p.screenshot({path: join(root, "artifacts", height === 844 ? "mobile-feed-browse-390x844.png" : "mobile-feed-x-390x660.png")});
+  await swipe(-1);
+  await at(nextWorld);
+  await swipe(1);
+  await at(first);
+  await slide.locator(".play-live").click();
+  assert.equal(await p.locator("iframe[data-world-embed]").count(), 1);
+  assert.equal(await p.locator(".snap-feed").evaluate(e => getComputedStyle(e).overflowY), "hidden");
+  await p.frameLocator("iframe").locator("canvas").first().waitFor();
+  if (height === 844) {
+    await p.frameLocator("iframe").locator("#press").waitFor();
+    await p.screenshot({path: join(root, "artifacts/mobile-feed-play-390x844.png")});
+  }
+  await p.locator("[data-action=back]").click();
+  assert.equal(await p.locator("iframe").count(), 0);
+  await swipe(-1);
+  await at(nextWorld);
+  await slide.locator("[data-action=prev]").click();
+  await at(first);
+  await slide.locator(".play-live").click();
+  await p.locator(".feed-head button").last().click();
+  await at(nextWorld);
+  assert.equal(await p.locator("iframe").count(), 0);
+  const heart = slide.locator("[data-action=like]");
+  const before = await heart.getAttribute("aria-pressed");
+  await heart.click();
+  await p.reload();
+  await at(nextWorld);
+  assert.equal(await heart.getAttribute("aria-pressed"), String(before !== "true"));
+  await heart.click();
+}
+
 let shared;
 try {
   for (const [width, height] of [
     [1440, 900],
     [390, 844],
+    [390, 660],
   ]) {
-    const tab = await openTestTab();
+    const tab = await openTestTab(width, height);
     const p = tab.page;
     const errors = [];
     const notices = [];
@@ -130,6 +192,16 @@ try {
       );
       await layout();
       assert.equal(await cards.count(), 24);
+      const filters = p.locator(".filter-toggle");
+      if (width < 640) {
+        assert.equal(await p.locator(".wb-kbd-btn:visible,.wb-kbd:visible").count(), 0);
+        assert.equal(await filters.getAttribute("aria-expanded"), "false");
+        assert.equal(await p.locator(".group:visible").count(), 1);
+        assert.ok((await cards.first().boundingBox()).y < 480);
+        if (height === 844) await p.screenshot({ path: join(root, "artifacts/mobile-explore-390x844.png") });
+        await filters.click();
+      }
+      assert.equal(await p.locator(".group:visible").count(), 4);
       if (process.argv.includes("--capture") && width === 1440) {
         await mkdir(join(root, "reports/live"), {recursive:true});
         await p.screenshot({path: join(root, "reports/live/atlas-grid-desktop.png")});
@@ -229,6 +301,7 @@ try {
               .locator('article[data-id="' + broken.world_id + '"] .actions a')
               .first();
             await primary.waitFor();
+            if (width < 640) await filters.click();
             assert.equal(
               await primary.getAttribute("href"),
               broken.original_post_url,
@@ -286,6 +359,14 @@ try {
         .getAttribute("href");
       assert.equal(new URL(playURL).origin, feed);
       await snapshot(feed);
+      if (width < 640) {
+        await verifyMobileFeed(p, width, height);
+        await layout();
+        assert.deepEqual(errors, []);
+        assert.deepEqual(notices, []);
+        console.log(JSON.stringify({ width, height, atlas: frontier.length, feed: pool.length, errors, externalConsole: notices.length }));
+        continue;
+      }
       await p.goto(feed, { waitUntil: "domcontentloaded" });
       await p.locator('.stage[data-world="' + pool[0].world_id + '"]').waitFor();
       await p.goto(playURL, { waitUntil: "domcontentloaded" });
@@ -388,7 +469,7 @@ try {
         .locator("canvas")
         .first()
         .waitFor({ timeout: 45000 });
-      if ((headless || process.argv.includes("--capture")) && width === 1440) {
+      if (width === 1440) {
         // Enter the local mirror through the author's own game menus.
         const game = p.frameLocator("iframe");
         if (first.world_id === "world-3bc9b04773e624981797759d") {
@@ -404,18 +485,18 @@ try {
               )
               .first();
             await next.waitFor();
-            const launch = (await next.getAttribute("data-act")) === "sortie";
-            await next.click();
+            // The game can replace Skip with Sortie between browser actions.
+            const launch = await next.evaluate(button => {
+              button.click();
+              return button.dataset.act === "sortie";
+            });
             if (launch) break;
           }
           await game.locator("#briefing").waitFor({ state: "hidden" });
           await p.waitForTimeout(2000);
         }
         await p.mouse.move(0, 0);
-        await mkdir(join(root, "reports/live"), { recursive: true });
-        await p.screenshot({
-          path: join(root, "reports/live/worldfeed-topbar-desktop.png"),
-        });
+        await p.screenshot({path: join(root, "artifacts/desktop-feed-1440x900.png")});
       }
       await frame.evaluate((f) => f.contentWindow.focus());
       await p.keyboard.press("w");
