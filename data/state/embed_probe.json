@@ -1580,7 +1580,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-02T01:46:07.871Z",
+    "checked_at": "2026-12-02T09:27:58.970Z",
     "origin": null,
     "login_required": false
   },
@@ -2873,7 +2873,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-02T01:46:08.321Z",
+    "checked_at": "2026-12-02T09:27:59.300Z",
     "origin": null,
     "login_required": false
   },
@@ -5658,6 +5658,15 @@
     "status": 200,
     "final_url": "https://www.aigameshare.com/games/wok-for-two",
     "checked_at": "2026-11-24T15:07:02.572Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://www.bilibili.com/toy/CHCWG9WXjLpqNEdx/index.html": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://www.bilibili.com/toy/CHCWG9WXjLpqNEdx/index.html",
+    "checked_at": "2026-12-02T09:27:59.441Z",
     "origin": null,
     "login_required": false
   },

@@ -1,5 +1,78 @@
 [
   {
+    "world_id": "world-b3b548c1677928ce08db72df",
+    "x_likes": 19,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "《像素战机》3D 宫崎骏风格空战",
+    "title_en": "Pixel Fighter: 3D Miyazaki-Style Air Combat",
+    "author": "@nopinduoduo",
+    "author_en": "@nopinduoduo",
+    "theme_category": "other",
+    "models_used": [
+      "Gemini 4"
+    ],
+    "models_used_en": [
+      "Gemini 4"
+    ],
+    "primary_model": "Gemini 4",
+    "model_family": "Gemini",
+    "model_families": [
+      "Gemini"
+    ],
+    "tech_stack": [
+      "Web Browser"
+    ],
+    "tech_stack_en": [
+      "Web Browser"
+    ],
+    "generation_mode": "unknown",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://www.bilibili.com/toy/CHCWG9WXjLpqNEdx/index.html",
+    "external_demo_url": "https://www.bilibili.com/toy/CHCWG9WXjLpqNEdx/index.html",
+    "repo_url": null,
+    "original_post_url": "https://x.com/nopinduoduo/status/2127218709790089595",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-b3b548c1677928ce08db72df-x.webp",
+    "summary_zh": "作者用一个周末做出的浏览器 3D 空战游戏《像素战机》，不使用任何游戏引擎，用 Gemini 4 + Antigravity CLI 开发。画面为宫崎骏风格的碧海晴空与雪山岛屿；锁定敌机后显示高亮菱形框和距离标尺，连续击落 4 架自动触发 6.5 秒「狂暴三连散射导弹」，支持 PC 键鼠 / WASD，浏览器点开即玩。已上线 B 站 Toy 广场并支持云排行榜，另发布完整演示视频；抓取到的 Toy 页面提示需先登录才能体验。",
+    "summary_en": "A browser-playable 3D air-combat game called Pixel Fighter, built by the author over one weekend without any game engine, developed with Gemini 4 + Antigravity CLI. It uses a Hayao Miyazaki-style look of clear blue sea and sky with snow-mountain islands; locking an enemy plane shows a highlighted diamond frame and a distance ruler, and shooting down 4 planes in a row automatically triggers a 6.5-second \"berserk triple-spread missile\" burst. It supports PC keyboard/mouse and WASD and runs directly in the browser. It is published on the Bilibili Toy plaza with a cloud leaderboard, plus a full demo video; the fetched Toy page states that login is required before playing.",
+    "workflow_steps_zh": [
+      "用一个周末时间，以 Gemini 4 + Antigravity CLI 开发，不使用任何游戏引擎，纯手写 3D 实现。",
+      "制作通透碧海晴空 + 雪山岛屿的宫崎骏风格画面。",
+      "实现敌机锁定后的高亮菱形框与距离标尺。",
+      "实现连续击落 4 架自动触发 6.5 秒「狂暴三连散射导弹」的战斗机制。",
+      "适配 PC 键鼠 / WASD 操作，做到浏览器即点即玩。",
+      "上线 B 站 Toy 广场，加入云排行榜，并发布完整演示视频。"
+    ],
+    "workflow_steps_en": [
+      "Spent one weekend developing with Gemini 4 + Antigravity CLI, using no game engine and hand-writing the 3D implementation.",
+      "Created the Miyazaki-style visuals of clear blue sea and sky plus snow-mountain islands.",
+      "Implemented the highlighted diamond lock-on frame and distance ruler for enemy planes.",
+      "Implemented the combat rule where 4 consecutive kills automatically trigger a 6.5-second berserk triple-spread missile burst.",
+      "Added PC keyboard/mouse and WASD controls so the game runs instantly in the browser.",
+      "Published it on the Bilibili Toy plaza with a cloud leaderboard and released a full demo video."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "一个周末时间，做了一款能在浏览器里玩的 3D 宫崎骏风格的空战飞机大战游戏。",
+      "没用任何游戏引擎，纯手搓了一款 3D 宫崎骏风格的《像素战机》游戏！✈️",
+      "用 Gemini 4 + Antigravity CLI 一顿开发，做了这个游戏。",
+      "通透的碧海晴空 + 雪山岛屿画风",
+      "锁定敌机后会有高亮菱形框和距离标尺",
+      "连续击落 4 架自动触发 6.5 秒「狂暴三连散射导弹」",
+      "完美支持 PC 键鼠 / WASD，直接浏览器即点即玩！",
+      "已经上线 B 站 Toy 广场，不用下载点开就能飞，还能登云排行榜～",
+      "先登录再来体验这个 Toy 吧～"
+    ],
+    "first_seen_at": "2026-12-02T09:27:18+00:00",
+    "published_at": "2026-11-30T01:50:36+00:00",
+    "feed_added_on": "2026-12-02"
+  },
+  {
     "world_id": "world-2bd672158f130dd639cd2632",
     "x_likes": 45,
     "github_stars": null,
@@ -77,7 +150,7 @@
   {
     "world_id": "world-4ad90dd3bfa0b126cf2e8848",
     "x_likes": 107,
-    "github_stars": 4,
+    "github_stars": 6,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "PATC：程序化 ASCII 路径追踪世界",
@@ -313,7 +386,7 @@
   },
   {
     "world_id": "world-b237a429490dd533568c1eaf",
-    "x_likes": 112,
+    "x_likes": 133,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -4366,7 +4439,7 @@
   {
     "world_id": "world-5542f03d4d4c487f3fd0f601",
     "x_likes": 0,
-    "github_stars": 3,
+    "github_stars": 4,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Soccer 3D",
@@ -5622,7 +5695,7 @@
   },
   {
     "world_id": "world-156b5b1afc4e54b271870bc2",
-    "x_likes": 1493,
+    "x_likes": 1496,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -7523,7 +7596,7 @@
   {
     "world_id": "world-f93d3e356f7e05a92902ac46",
     "x_likes": 0,
-    "github_stars": 129,
+    "github_stars": 130,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "SUBLEVEL 07",
@@ -8050,7 +8123,7 @@
   },
   {
     "world_id": "world-3b6ae35385a71046a80a603a",
-    "x_likes": 1016,
+    "x_likes": 1015,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -10736,7 +10809,7 @@
   },
   {
     "world_id": "world-31c473cd4707b987c36edc02",
-    "x_likes": 596,
+    "x_likes": 604,
     "github_stars": 3,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -11364,7 +11437,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2434,
-    "github_stars": 309,
+    "github_stars": 315,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
@@ -11650,7 +11723,7 @@
   {
     "world_id": "world-713939da64ff0969be40e4ea",
     "x_likes": 6,
-    "github_stars": 2,
+    "github_stars": 3,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Da Vinci’s Living Codex",
