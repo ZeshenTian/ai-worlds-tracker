@@ -3,12 +3,21 @@ import { type FeedItem } from "./lib/types";
 import { readLang, readLikes, likesKey, store } from "./lib/storage";
 import { TopBar } from "./components/TopBar";
 import { StageCard } from "./components/StageCard";
+import { MobileFeed } from "./components/MobileFeed";
+
+const mobileQuery = window.matchMedia("(max-width: 768px), (max-width: 959px) and (hover: none) and (pointer: coarse)");
 export function App() {
   const [rows, setRows] = useState<FeedItem[]>([]),
     [i, index] = useState(0),
     [lang, setLang] = useState(readLang),
     [likes, setLikes] = useState(readLikes),
     [failed, fail] = useState(false);
+  const [mobile, setMobile] = useState(mobileQuery.matches);
+  useEffect(() => {
+    const change = () => setMobile(mobileQuery.matches);
+    mobileQuery.addEventListener("change", change);
+    return () => mobileQuery.removeEventListener("change", change);
+  }, []);
   const touchY = useRef<number | null>(null);
   const main = useRef<HTMLElement>(null),
     item = rows[i],
@@ -104,6 +113,7 @@ export function App() {
     [item, move, toggleLike],
   );
   useEffect(() => {
+    if (mobile) return;
     let last = 0;
     function wheel(e: WheelEvent) {
       if (Math.abs(e.deltaY) > 8 && Date.now() - last > 450) {
@@ -122,7 +132,14 @@ export function App() {
       window.removeEventListener("wheel", wheel);
       document.removeEventListener("pointerlockchange", unlock);
     };
-  }, [handle, move]);
+  }, [handle, move, mobile]);
+  const toggleLanguage = () => {
+    const next = en ? "zh" : "en";
+    setLang(next);
+    store("atlas-lang", next);
+  };
+  if (mobile && item) return <MobileFeed rows={rows} active={i} select={index} lang={lang}
+    toggleLanguage={toggleLanguage} liked={likes.includes(item.world_id)} toggleLike={toggleLike} />;
   return (
     <main
       ref={main}
@@ -155,11 +172,7 @@ export function App() {
           index(0);
           main.current?.focus();
         }}
-        toggle={() => {
-          const l = en ? "zh" : "en";
-          setLang(l);
-          store("atlas-lang", l);
-        }}
+        toggle={toggleLanguage}
       />
       {item ? (
         <>

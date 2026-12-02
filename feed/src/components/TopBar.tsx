@@ -8,6 +8,12 @@ import {
 } from "lucide-react";
 import { titleOf, type FeedItem, type Language } from "../lib/types";
 
+export const atlas =
+    import.meta.env.VITE_ATLAS_URL ||
+    (["localhost", "127.0.0.1"].includes(location.hostname)
+      ? "http://127.0.0.1:8870"
+      : "https://explore.worldfeed.space/");
+
 interface TopBarProps {
   lang: Language;
   item?: FeedItem;
@@ -82,11 +88,6 @@ export function TopBar({
   toggle,
 }: TopBarProps) {
   const en = lang === "en";
-  const atlas =
-    import.meta.env.VITE_ATLAS_URL ||
-    (["localhost", "127.0.0.1"].includes(location.hostname)
-      ? "http://127.0.0.1:8870"
-      : "https://explore.worldfeed.space/");
   const title = item && titleOf(item, lang);
   const author = item && (en ? item.author_en : item.author);
   return (
