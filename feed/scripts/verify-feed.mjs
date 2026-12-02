@@ -180,7 +180,11 @@ try {
       await p.emulateMedia({ colorScheme: "dark" });
       await snapshot(atlas);
       await p.evaluate(() => localStorage.setItem("atlas-lang", "zh"));
-      await p.reload();
+      await p.reload({ waitUntil: "domcontentloaded" });
+      const search = p.locator("#wb-global-search");
+      await search.fill("nonexistent-release-probe-72391");
+      await p.waitForFunction(() => document.querySelector("[data-tab=all] .facet-count")?.textContent === "0");
+      await search.fill("");
       const cards = p.locator("article");
       await cards.first().waitFor();
       // Wait for the static catalog to hydrate before exercising its controls.

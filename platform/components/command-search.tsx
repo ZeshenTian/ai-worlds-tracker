@@ -1,10 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, CodeXml, Search, X } from "lucide-react";
 import { copy, useLang } from "@/lib/i18n";
 
 import { byline, caseHref, localizedWorld, themeLabel, themes, themesEn, worlds } from "@/lib/worlds";
+
+const subscribeToHydration = () => () => {};
 
 export function CommandSearch({ isHome = false }: { isHome?: boolean }) {
   const [lang] = useLang();
@@ -14,6 +16,7 @@ export function CommandSearch({ isHome = false }: { isHome?: boolean }) {
   const inlineQueryRef = useRef("");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const searchReady = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [inlineQuery, setInlineQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -172,6 +175,7 @@ export function CommandSearch({ isHome = false }: { isHome?: boolean }) {
           <Search size={15} className="wb-search-ico" aria-hidden="true" />
           <input
             id="wb-global-search"
+            disabled={!searchReady}
             type="search"
             aria-label={t.searchPlaceholder}
             placeholder={t.searchPlaceholder}
