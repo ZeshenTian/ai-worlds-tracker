@@ -1,7 +1,7 @@
 [
   {
     "world_id": "world-ec95b2762f4e55bc2849ae97",
-    "x_likes": 59,
+    "x_likes": 156,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -703,7 +703,7 @@
   },
   {
     "world_id": "world-0656e76b408b09e6405ea696",
-    "x_likes": 1,
+    "x_likes": 4,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -2567,7 +2567,7 @@
   {
     "world_id": "world-17f9dd4d3b111ad1cae75aa2",
     "x_likes": 1042,
-    "github_stars": 359,
+    "github_stars": 360,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Three.js Particle Fluids",
@@ -11581,8 +11581,8 @@
   },
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
-    "x_likes": 2434,
-    "github_stars": 319,
+    "x_likes": 2440,
+    "github_stars": 321,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
