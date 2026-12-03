@@ -1,5 +1,244 @@
 [
   {
+    "world_id": "world-8a4cc96c11bf883563feb903",
+    "x_likes": 3,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "THE LAST LIGHT",
+    "title_en": "THE LAST LIGHT",
+    "author": "@SahilExec",
+    "author_en": "@SahilExec",
+    "theme_category": "other",
+    "models_used": [
+      "Claude Code"
+    ],
+    "models_used_en": [
+      "Claude Code"
+    ],
+    "primary_model": "Claude Code",
+    "model_family": "Claude",
+    "model_families": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "HTML",
+      "JavaScript",
+      "WebGL/Canvas (implied by browser playability)"
+    ],
+    "tech_stack_en": [
+      "HTML",
+      "JavaScript",
+      "WebGL/Canvas (implied by browser playability)"
+    ],
+    "generation_mode": "one_shot",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://earnest-selkie-c300ea.netlify.app/",
+    "external_demo_url": "https://earnest-selkie-c300ea.netlify.app/",
+    "repo_url": null,
+    "original_post_url": "https://x.com/SahilExec/status/2128482132691685650",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-8a4cc96c11bf883563feb903-x.webp",
+    "summary_zh": "一个由 MiniMax M4 在 Claude Code 中通过单个规范提示词生成的 3D 灯塔游戏。该作品完全包含在一个 HTML 文件中，零外部资源下载，所有模型、纹理和声音均由代码生成。玩家可以在第一人称视角下探索一座孤岛（包括灯塔、看守人小屋、码头、悬崖和松树），寻找三个缺失的部件，阅读看守人的笔记，爬上螺旋楼梯并重新点亮信标。游戏支持第三人称视角观看看守人行走，具备日落、夜晚、雨天和雷暴等天气系统，以及跟随看守人路径并飞越全岛的电影式导览功能。",
+    "summary_en": "A 3D lighthouse game built by MiniMax M4 in Claude Code from a single spec prompt. The work is contained entirely within one HTML file with zero downloaded assets; every model, texture, and sound is generated in code. Players can explore a lonely island (featuring a lighthouse, keeper's house, dock, cliffs, and pines) in first-person view, find three missing parts, read the keeper's note, climb spiral stairs, and relight the beacon. It supports third-person viewing of the keeper walking, features weather systems including sunset, night, rain, and thunderstorms with lightning, and includes a cinematic tour that follows the keeper up the path and then flies over the whole island.",
+    "workflow_steps_zh": [
+      "在 Claude Code 环境中使用 MiniMax M4。",
+      "输入单个规范提示词以生成整个游戏。",
+      "通过代码程序化生成所有几何体、纹理和音频，不使用外部资源。",
+      "实现第一人称探索机制和第三人称观察模式。",
+      "创建用于寻找物品、阅读笔记和激活灯塔的交互元素。",
+      "开发动态天气系统（日落、夜晚、下雨、风暴）和相机控制。"
+    ],
+    "workflow_steps_en": [
+      "Use MiniMax M4 within Claude Code environment.",
+      "Input a single specification prompt to generate the entire game.",
+      "Generate all geometry, textures, and audio procedurally via code without external assets.",
+      "Implement first-person exploration mechanics and third-person observation modes.",
+      "Create interactive elements for finding items, reading notes, and activating the lighthouse.",
+      "Develop dynamic weather systems (sunset, night, rain, storm) and camera controls."
+    ],
+    "skills_zh": [
+      "Single spec prompt"
+    ],
+    "skills_en": [
+      "Single spec prompt"
+    ],
+    "evidence_quotes": [
+      "MiniMax M4 built a 3D lighthouse game in one HTML file 🏮",
+      "got early access, built \"THE LAST LIGHT\" in Claude Code from one spec prompt",
+      "zero downloaded assets",
+      "every model, texture and sound made in code",
+      "explore in first person, or watch the keeper walk in third person",
+      "find the 3 missing parts, read the keeper's note, climb the spiral stairs and relight the beacon",
+      "play it in your browser: https://t.co/pUNdgkjG9c"
+    ],
+    "first_seen_at": "2026-12-03T13:56:35+00:00",
+    "published_at": "2026-12-03T13:31:00+00:00",
+    "feed_added_on": "2026-12-03"
+  },
+  {
+    "world_id": "world-95f820d264df4dde2ce0ef59",
+    "x_likes": 60,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "CRASHTERRA：单提示词生成的代码化FPS游戏",
+    "title_en": "CRASHTERRA: Single-Prompt Code-Generated FPS Game",
+    "author": "@iamchuck504",
+    "author_en": "@iamchuck504",
+    "theme_category": "sci_fi",
+    "models_used": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5",
+      "GPT-6.2 Astra"
+    ],
+    "models_used_en": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5",
+      "GPT-6.2 Astra"
+    ],
+    "primary_model": "Claude Fable 5.2",
+    "model_family": "Claude",
+    "model_families": [
+      "Claude",
+      "GPT"
+    ],
+    "tech_stack": [
+      "TypeScript",
+      "Three.js"
+    ],
+    "tech_stack_en": [
+      "TypeScript",
+      "Three.js"
+    ],
+    "generation_mode": "one_shot",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://crashterra.vercel.app/",
+    "external_demo_url": "https://crashterra.vercel.app/",
+    "repo_url": null,
+    "original_post_url": "https://x.com/iamchuck504/status/2128353925380080013",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-95f820d264df4dde2ce0ef59-x.webp",
+    "summary_zh": "作者使用Claude Fable 5.2作为编排器，结合Opus 5.5和Astra 6.2，通过单个提示词在2小时40分钟内生成了名为CRASHTERRA的第一人称射击游戏。该游戏完全由TypeScript和Three.js代码构建，无外部资产文件，地形、飞船、生物、武器及音效均在加载时程序化生成。玩家扮演坠毁在敌对星球的幸存者，需抵御外星生物波次攻击直至救援信标充能完毕。",
+    "summary_en": "The author used Claude Fable 5.2 as the orchestrator, alongside Opus 5.5 and Astra 6.2, to generate a first-person shooter game named CRASHTERRA from a single prompt in 2 hours and 40 minutes. The game is built entirely with TypeScript and Three.js code without external asset files; terrain, ships, creatures, weapons, and sound effects are procedurally generated upon loading. Players act as survivors crashed on a hostile planet, defending against waves of alien creatures until the rescue beacon charges.",
+    "workflow_steps_zh": [
+      "设定目标为风格化、色彩丰富且有趣的视觉效果，而非写实风格",
+      "配置Claude Fable 5.2作为主要编排器，协同Opus 5.5和Astra 6.2进行开发",
+      "输入单个提示词启动生成过程",
+      "系统自动生成所有游戏元素（地形、模型、音频）的代码逻辑",
+      "完成基于TypeScript和Three.js的游戏构建并部署至浏览器环境"
+    ],
+    "workflow_steps_en": [
+      "Set the objective for stylized, colorful, and fun visuals rather than realistic ones",
+      "Configured Claude Fable 5.2 as the main orchestrator, working alongside Opus 5.5 and Astra 6.2",
+      "Input a single prompt to initiate the generation process",
+      "System automatically generated code logic for all game elements (terrain, models, audio)",
+      "Completed the build of the TypeScript and Three.js based game and deployed it to a browser environment"
+    ],
+    "skills_zh": [
+      "Single prompt generation"
+    ],
+    "skills_en": [
+      "Single prompt generation"
+    ],
+    "evidence_quotes": [
+      "I built an FPS from a single prompt. It took 2 hours 40 minutes, and the project has no asset files: everything, including the music, is generated in code.",
+      "using Claude Fable 5.2 as the orchestrator with Opus 5.5 and Astra 6.2 working alongside it.",
+      "It's TypeScript and Three.js, and it runs in a desktop browser.",
+      "You crash on a hostile planet and have to defend the wreck from waves of alien creatures while the rescue beacon charges.",
+      "I built an FPS from a single prompt.",
+      "I've been playing with the concept of a one-shot, using Claude Fable 5.2 as the orchestrator with Opus 5.5 and Astra 6.2 working alongside it."
+    ],
+    "first_seen_at": "2026-12-03T13:56:35+00:00",
+    "published_at": "2026-12-03T05:01:33+00:00",
+    "feed_added_on": "2026-12-03"
+  },
+  {
+    "world_id": "world-7c3bfd2954821c2c50384425",
+    "x_likes": 32,
+    "github_stars": null,
+    "model_era": "frontier",
+    "work_type": "interactive_world",
+    "title": "纸影：AI Native 东方剪纸皮影动作游戏",
+    "title_en": "Paper Shadow: AI Native Oriental Paper-cutting Shadow Puppet Action Game",
+    "author": "@gkxspace",
+    "author_en": "@gkxspace",
+    "theme_category": "fantasy_rpg",
+    "models_used": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5"
+    ],
+    "models_used_en": [
+      "Claude Fable 5.2",
+      "Claude Opus 5.5"
+    ],
+    "primary_model": "Claude Fable 5.2",
+    "model_family": "Claude",
+    "model_families": [
+      "Claude"
+    ],
+    "tech_stack": [
+      "Three.js",
+      "WebGPU",
+      "Mixamo",
+      "Cloudflare Pages",
+      "Tripo H3.1"
+    ],
+    "tech_stack_en": [
+      "Three.js",
+      "WebGPU",
+      "Mixamo",
+      "Cloudflare Pages",
+      "Tripo H3.1"
+    ],
+    "generation_mode": "hybrid_pipeline",
+    "is_open_source": false,
+    "verified_playable": false,
+    "tier": "embed",
+    "embed_url": "https://zhiying-60r.pages.dev/",
+    "external_demo_url": "https://zhiying-60r.pages.dev/",
+    "repo_url": null,
+    "original_post_url": "https://x.com/gkxspace/status/2128090197900611635",
+    "preview_video_url": null,
+    "thumbnail_url": "/thumbnails/world-7c3bfd2954821c2c50384425-x.webp",
+    "summary_zh": "该作品是一个基于 WebGPU 的在线可玩动作游戏，采用统一的东方剪纸皮影美术风格。工作流由 Fable 5.2 进行编排，Opus 5.5 执行代码生成。资产方面，使用 GPT-Image 锁定画风并生成角色立绘，通过 Tripo H3.1 生成全套 3D 模型、8K PBR 贴图及自动骨骼绑定。战斗动作通过重定向脚本接入 Mixamo 动捕库。渲染层实现了水墨漆面实时倒影和皮影幕布投影等特效。最终通过独立 Agent 盲评验收后部署至 Cloudflare Pages。",
+    "summary_en": "This work is an online playable action game built on WebGPU, featuring a unified Oriental paper-cutting shadow puppet art style. The workflow was orchestrated by Fable 5.2 and executed by Opus 5.5. For assets, GPT-Image was used to lock the art style and generate character portraits, while Tripo H3.1 generated the full set of 3D models, 8K PBR textures, and automatic rigging. Combat animations were integrated from the Mixamo motion capture library via retargeting scripts. The rendering layer implements effects such as real-time reflections on ink-lacquer surfaces and shadow puppet screen projections. The final build was deployed to Cloudflare Pages after blind evaluation by an independent agent.",
+    "workflow_steps_zh": [
+      "使用 GPT-Image 生成角色 T-pose 正面立绘及道具，锁定统一的东方剪纸皮影质感。",
+      "使用 Tripo H3.1 生成全游 3D 模型，直出 8K 去光照 PBR 贴图，锁定 2 万面干净拓扑，并对人形角色执行 Auto-Rig 自动绑骨。",
+      "编写重定向脚本，将 Mixamo 标准骨骼命名的免费商用真人动捕动作（如三连斩、重劈、翻滚、格挡）套用到角色上。",
+      "基于 Fable 5.2 编排与 Opus 5.5 执行，利用 Three.js WebGPU 搭建渲染底座，实现水墨漆面实时倒影、冲击波涟漪、皮影幕布骨骼实时投影及弹反弓箭、重斩破盾等交互机制。",
+      "引入零上下文的独立评审 Agent，按商业动作游戏标准对实机录像进行盲评，多轮迭代达标后部署至 Cloudflare Pages。"
+    ],
+    "workflow_steps_en": [
+      "Use GPT-Image to generate T-pose front portraits for characters and props, locking in a consistent Oriental paper-cutting shadow puppet style.",
+      "Generate all game 3D models using Tripo H3.1, producing 8K unlit PBR textures with clean topology (approx. 20k faces) and applying Auto-Rig for standard skeletal binding.",
+      "Write a retargeting script to map free commercial human motion capture actions (e.g., triple slash, heavy chop, roll, block) from the Mixamo library onto the Tripo-generated standard skeletons.",
+      "Orchestrate with Fable 5.2 and execute with Opus 5.5 to build the Three.js WebGPU base, implementing real-time ink-lacquer reflections, shockwave ripples, shadow puppet bone projections, and combat mechanics like parrying arrows and shield-breaking slashes.",
+      "Deploy an independent review agent with zero context to evaluate gameplay recordings against commercial action game standards, iterating until quality targets are met before deploying to Cloudflare Pages."
+    ],
+    "skills_zh": [],
+    "skills_en": [],
+    "evidence_quotes": [
+      "wok，Fable 5.2 编排、Opus 5.5 执行，搭配 @TripoAI 搓出来了这种完成度的游戏！！！",
+      "在线试玩：https://t.co/PXEgcSjS6d",
+      "1、美术定标锁死统一画风：GPT-Image\n先出角色的 T-pose 正面立绘，所有人物和道具都生成，保证全员都是同一种东方剪纸皮影质感",
+      "2、全套 3D 生产资产一站式出齐：Tripo\n全游模型全部由 Tripo H3.1 生成，直出 8K 去光照 PBR 贴图。生成时锁 2 万面干净拓扑，省掉手动重拓扑减面，人形角色再点一下 Auto-Rig 自动绑好标准骨骼",
+      "3、战斗动作与手感：标准骨骼无缝接 Mixamo 动捕库\n因为 Tripo 自动绑出来的直接就是 Mixamo 标准骨骼命名，写一段重定向脚本，就能把几千段免费商用的真人动捕动作（三连斩、重劈、翻滚、格挡）零成本套到角色身上",
+      "4、渲染底座与交互机制：Fable 5.2 编排 + Opus 5.5 执行\n基于 Three.js WebGPU 搭出水墨漆面实时倒影、冲击波涟漪和皮影幕布骨骼实时投影，加上弹反弓箭、重斩破盾",
+      "**W** **A** **S** **D** 移动　　**J** 斩",
+      "闪避 `空格`",
+      "弹反 `L / 右键`"
+    ],
+    "first_seen_at": "2026-12-03T13:56:35+00:00",
+    "published_at": "2026-12-02T11:33:35+00:00",
+    "feed_added_on": "2026-12-03"
+  },
+  {
     "world_id": "world-ec95b2762f4e55bc2849ae97",
     "x_likes": 156,
     "github_stars": null,
@@ -2567,7 +2806,7 @@
   {
     "world_id": "world-17f9dd4d3b111ad1cae75aa2",
     "x_likes": 1042,
-    "github_stars": 360,
+    "github_stars": 362,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Three.js Particle Fluids",
@@ -7741,7 +7980,7 @@
   {
     "world_id": "world-f93d3e356f7e05a92902ac46",
     "x_likes": 0,
-    "github_stars": 130,
+    "github_stars": 131,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "SUBLEVEL 07",
@@ -11582,7 +11821,7 @@
   {
     "world_id": "world-f01df3cce30208f69c7e6454",
     "x_likes": 2440,
-    "github_stars": 321,
+    "github_stars": 325,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "Papertrails",
