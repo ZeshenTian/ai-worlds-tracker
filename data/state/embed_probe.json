@@ -1027,6 +1027,13 @@
     "origin": null,
     "login_required": false
   },
+  "https://claude.ai/artifact/EHnkcjKD8M29LWeznqNnah": {
+    "embeddable": false,
+    "reason": "login_wall",
+    "checked_at": "2026-12-03T21:45:56.613Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://claude.ai/artifact/EnXF5Lr8hj6mXrVcVAefq9": {
     "embeddable": false,
     "reason": "login_wall",
@@ -1614,7 +1621,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-03T13:57:29.523Z",
+    "checked_at": "2026-12-03T21:45:56.756Z",
     "origin": null,
     "login_required": false
   },
@@ -2907,7 +2914,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-03T13:57:29.978Z",
+    "checked_at": "2026-12-03T21:45:57.270Z",
     "origin": null,
     "login_required": false
   },
@@ -5971,6 +5978,15 @@
     "status": 200,
     "final_url": "https://yfarmx.com/play/island-orchestra/",
     "checked_at": "2026-11-25T12:53:16.246Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://youart.ai/share/pages/GVILUASO6f4nc8MOpg1Cng": {
+    "embeddable": false,
+    "reason": "x_frame_options",
+    "status": 200,
+    "final_url": "https://youart.ai/share/pages/GVILUASO6f4nc8MOpg1Cng",
+    "checked_at": "2026-12-03T21:45:57.024Z",
     "origin": null,
     "login_required": false
   },
