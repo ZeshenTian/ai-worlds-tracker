@@ -1,107 +1,107 @@
 # 前沿世界趋势报告
 
-更新于 2026-12-03T01:39:00+00:00。统计范围为公开目录中的 1,824 个前沿世界。
+更新于 2026-12-03T13:56:35+00:00。统计范围为公开目录中的 1,837 个前沿世界。
 
 ## 核心概览
 
 | 指标 | 数量 |
 |---|---:|
-| 提供试玩入口 | 349 |
+| 提供试玩入口 | 352 |
 | 已验证可玩 | 42 |
-| WorldFeed 可嵌入（含镜像） | 233 |
+| WorldFeed 可嵌入（含镜像） | 236 |
 | 开源且有仓库 | 29 |
-| 封面覆盖 | 1796（98.5%） |
+| 封面覆盖 | 1809（98.5%） |
 
 ## 模型家族（多模型作品可重复计入不同家族）
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| Claude | 1288 | 70.6% |
-| Gemini | 395 | 21.7% |
-| GPT | 338 | 18.5% |
+| Claude | 1298 | 70.7% |
+| Gemini | 398 | 21.7% |
+| GPT | 341 | 18.6% |
 | 其他 | 5 | 0.3% |
 
 ## 使用最多的 12 个模型
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| Claude Fable 5.2 | 646 | 35.4% |
-| Claude Opus 5.5 | 590 | 32.3% |
-| GPT-6.2 Astra | 196 | 10.7% |
-| Gemini 4 Neon | 154 | 8.4% |
+| Claude Fable 5.2 | 651 | 35.4% |
+| Claude Opus 5.5 | 596 | 32.4% |
+| GPT-6.2 Astra | 197 | 10.7% |
+| Gemini 4 Neon | 156 | 8.5% |
 | Gemini 4 Carbon | 90 | 4.9% |
 | Gemini 4 Hydrogen | 72 | 3.9% |
 | Gemini 4 Argon | 72 | 3.9% |
 | Claude | 70 | 3.8% |
-| Claude Code | 61 | 3.3% |
-| GPT-6.2 Sol | 49 | 2.7% |
-| Codex | 34 | 1.9% |
+| Claude Code | 63 | 3.4% |
+| GPT-6.2 Sol | 50 | 2.7% |
+| Codex | 35 | 1.9% |
 | GPT-6 Astra | 27 | 1.5% |
 
 ## 主题
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| other | 880 | 48.2% |
-| city_diorama | 268 | 14.7% |
-| fantasy_rpg | 221 | 12.1% |
-| nature_ecosystem | 139 | 7.6% |
-| physics_sim | 133 | 7.3% |
-| sci_fi | 103 | 5.6% |
-| historical | 52 | 2.9% |
+| other | 887 | 48.3% |
+| city_diorama | 271 | 14.8% |
+| fantasy_rpg | 222 | 12.1% |
+| nature_ecosystem | 140 | 7.6% |
+| physics_sim | 133 | 7.2% |
+| sci_fi | 104 | 5.7% |
+| historical | 52 | 2.8% |
 | voxel_sandbox | 28 | 1.5% |
 
 ## 前 15 项技术栈
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| Three.js | 575 | 31.5% |
-| Blender | 311 | 17.1% |
-| HTML | 177 | 9.7% |
-| JavaScript | 111 | 6.1% |
+| Three.js | 582 | 31.7% |
+| Blender | 315 | 17.1% |
+| HTML | 179 | 9.7% |
+| JavaScript | 112 | 6.1% |
 | WebGL | 70 | 3.8% |
-| WebGPU | 63 | 3.5% |
-| Python | 60 | 3.3% |
-| Tripo | 45 | 2.5% |
+| WebGPU | 64 | 3.5% |
+| Python | 61 | 3.3% |
+| Tripo | 45 | 2.4% |
 | Blender MCP | 35 | 1.9% |
-| GLSL | 32 | 1.8% |
+| GLSL | 32 | 1.7% |
 | Web Audio | 25 | 1.4% |
 | WebGL2 | 22 | 1.2% |
 | Unreal Engine | 20 | 1.1% |
 | Godot | 20 | 1.1% |
-| Unity | 18 | 1.0% |
+| TypeScript | 18 | 1.0% |
 
 ## 作品类型
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| interactive_world | 1245 | 68.3% |
-| coded_3d_scene | 579 | 31.7% |
+| interactive_world | 1253 | 68.2% |
+| coded_3d_scene | 584 | 31.8% |
 
 ## 复现层级
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| video_only | 1339 | 73.4% |
-| live_demo | 306 | 16.8% |
+| video_only | 1347 | 73.3% |
+| live_demo | 309 | 16.8% |
 | full_repo | 91 | 5.0% |
-| prompt_shared | 88 | 4.8% |
+| prompt_shared | 90 | 4.9% |
 
 ## 工作流模式
 
 | 分类 | 世界数 | 占比 |
 |---|---:|---:|
-| unknown | 968 | 53.1% |
-| one_shot | 584 | 32.0% |
-| iterative_chat | 131 | 7.2% |
-| hybrid_pipeline | 85 | 4.7% |
-| agentic_loop | 56 | 3.1% |
+| unknown | 968 | 52.7% |
+| one_shot | 588 | 32.0% |
+| iterative_chat | 134 | 7.3% |
+| hybrid_pipeline | 90 | 4.9% |
+| agentic_loop | 57 | 3.1% |
 
 工作流步骤中明确提及参考图驱动的有 37 个。
 
 工作流步骤中明确提及迭代调试的有 11 个。
 
-工作流步骤中明确提及程序化生成的有 144 个。
+工作流步骤中明确提及程序化生成的有 145 个。
 
 60 个作品披露耗时，中位数 54.5 分钟。
 

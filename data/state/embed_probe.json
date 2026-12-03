@@ -1322,6 +1322,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://crashterra.vercel.app/": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://crashterra.vercel.app/",
+    "checked_at": "2026-12-03T13:57:29.479Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://crumb-run.vercel.app/": {
     "embeddable": true,
     "reason": "allowed",
@@ -1493,6 +1502,15 @@
     "origin": null,
     "login_required": false
   },
+  "https://earnest-selkie-c300ea.netlify.app/": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://earnest-selkie-c300ea.netlify.app/",
+    "checked_at": "2026-12-03T13:57:29.651Z",
+    "origin": null,
+    "login_required": false
+  },
   "https://ebb.tesana.com/": {
     "embeddable": true,
     "reason": "allowed",
@@ -1596,7 +1614,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-03T01:39:37.261Z",
+    "checked_at": "2026-12-03T13:57:29.523Z",
     "origin": null,
     "login_required": false
   },
@@ -2889,7 +2907,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-03T01:39:37.632Z",
+    "checked_at": "2026-12-03T13:57:29.978Z",
     "origin": null,
     "login_required": false
   },
@@ -6016,6 +6034,15 @@
     "status": 200,
     "final_url": "https://zhgarylu.github.io/everyday-game/gz/",
     "checked_at": "2026-11-24T15:07:09.693Z",
+    "origin": null,
+    "login_required": false
+  },
+  "https://zhiying-60r.pages.dev/": {
+    "embeddable": true,
+    "reason": "allowed",
+    "status": 200,
+    "final_url": "https://zhiying-60r.pages.dev/",
+    "checked_at": "2026-12-03T13:57:29.595Z",
     "origin": null,
     "login_required": false
   },
