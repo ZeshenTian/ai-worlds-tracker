@@ -80,7 +80,7 @@
   },
   {
     "world_id": "world-95f820d264df4dde2ce0ef59",
-    "x_likes": 60,
+    "x_likes": 325,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",
@@ -122,7 +122,7 @@
     "repo_url": null,
     "original_post_url": "https://x.com/iamchuck504/status/2128353925380080013",
     "preview_video_url": null,
-    "thumbnail_url": "/thumbnails/world-95f820d264df4dde2ce0ef59-x.webp",
+    "thumbnail_url": "/thumbnails/world-95f820d264df4dde2ce0ef59.webp",
     "summary_zh": "作者使用Claude Fable 5.2作为编排器，结合Opus 5.5和Astra 6.2，通过单个提示词在2小时40分钟内生成了名为CRASHTERRA的第一人称射击游戏。该游戏完全由TypeScript和Three.js代码构建，无外部资产文件，地形、飞船、生物、武器及音效均在加载时程序化生成。玩家扮演坠毁在敌对星球的幸存者，需抵御外星生物波次攻击直至救援信标充能完毕。",
     "summary_en": "The author used Claude Fable 5.2 as the orchestrator, alongside Opus 5.5 and Astra 6.2, to generate a first-person shooter game named CRASHTERRA from a single prompt in 2 hours and 40 minutes. The game is built entirely with TypeScript and Three.js code without external asset files; terrain, ships, creatures, weapons, and sound effects are procedurally generated upon loading. Players act as survivors crashed on a hostile planet, defending against waves of alien creatures until the rescue beacon charges.",
     "workflow_steps_zh": [
@@ -534,7 +534,7 @@
   {
     "world_id": "world-4ad90dd3bfa0b126cf2e8848",
     "x_likes": 107,
-    "github_stars": 6,
+    "github_stars": 7,
     "model_era": "frontier",
     "work_type": "interactive_world",
     "title": "PATC：程序化 ASCII 路径追踪世界",
@@ -6079,7 +6079,7 @@
   },
   {
     "world_id": "world-156b5b1afc4e54b271870bc2",
-    "x_likes": 1496,
+    "x_likes": 1499,
     "github_stars": null,
     "model_era": "frontier",
     "work_type": "interactive_world",

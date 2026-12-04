@@ -1621,7 +1621,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 7,
-    "checked_at": "2026-12-03T22:15:28.596Z",
+    "checked_at": "2026-12-04T01:33:11.431Z",
     "origin": null,
     "login_required": false
   },
@@ -2914,7 +2914,7 @@
     "embeddable": false,
     "reason": "network_error",
     "curl_code": 35,
-    "checked_at": "2026-12-03T22:15:28.787Z",
+    "checked_at": "2026-12-04T01:33:11.978Z",
     "origin": null,
     "login_required": false
   },
