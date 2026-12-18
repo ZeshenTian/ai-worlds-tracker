@@ -1,32 +1,27 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#F7F8FA" />
-    <link rel="icon" href="/icon.svg" />
-    <title>WorldFeed</title>
-    <meta name="description" content="Swipe and play live AI-generated 3D worlds full-screen in your browser, with original creator links and source code." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://worldfeed.space/" />
-    <meta property="og:title" content="WorldFeed" />
-    <meta property="og:description" content="Swipe and play live AI-generated 3D worlds full-screen in your browser, with original creator links and source code." />
-    <meta property="og:image" content="https://worldfeed.space/share/worldfeed-preview.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Live full-screen 3D coastal flight world NOVA LANCER running in WorldFeed" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WorldFeed" />
-    <meta name="twitter:description" content="Swipe and play live AI-generated 3D worlds full-screen in your browser, with original creator links and source code." />
-    <meta name="twitter:image" content="https://worldfeed.space/share/worldfeed-preview.jpg" />
-    <meta name="twitter:image:alt" content="Live full-screen 3D coastal flight world NOVA LANCER running in WorldFeed" />
-    <script type="module" crossorigin src="/assets/index-DSIeNIbk.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DOtbLb4t.css">
-  <meta name="sourceRevision" content="c642cb5fa993137b835be624d8651a13d6c1374a"></head>
-  <body>
-    <div id="root"></div>
-  </body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work From Wallpaper — Walk into your Mac wallpaper</title>
+<meta name="description" content="Choose from 12 places to work on your Mac. Walk into your wallpaper for a break, then press Esc to return to your desk.">
+<meta property="og:image" content="https://worldfeed.space/view.jpg">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(92%,1580px);background:#f8f6ef;color:#183831;font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,footer,figcaption,button{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{padding:24px 0;border-bottom:1px solid #18383133}strong{font:clamp(18px,2vw,26px) Georgia;letter-spacing:-.6px}small,footer,figcaption{font-size:14px;color:#46625b}main{display:grid;grid-template-columns:35fr 65fr;gap:4vw;align-items:center;padding:7vw 0}h1{font:normal clamp(46px,5.25vw,88px)/1.02 Georgia;letter-spacing:-.055em;margin:22px 0}i{color:#507766}p{max-width:36ch;font-size:clamp(16px,1.26vw,21px);margin:0 0 32px}b{font-size:12px;text-transform:uppercase;letter-spacing:.14em}figure{margin:0;min-width:0}video{display:block;aspect-ratio:16/9;width:100%;background:#101919;border-radius:16px;box-shadow:0 15px 32px #18383120}button{background:#193e35;color:white;font:inherit;border:none;border-radius:50px;padding:13px 22px;cursor:pointer}button:hover{background:#345f50}figcaption{margin-top:16px}footer{border-top:1px solid #18383133;border-bottom:none}kbd{font:inherit;border:1px solid #18383155;border-radius:5px;padding:1px 5px}
+@media(max-width:850px){main{display:flex;flex-direction:column;align-items:stretch;gap:32px}p{max-width:52ch;margin-bottom:22px}header,footer{padding:18px 0}footer{flex-wrap:wrap}small,figcaption,footer{font-size:12px}h1{margin:14px 0}button{font-size:15px}}
+</style>
+<header><strong>Work From Wallpaper</strong><small>Mac preview</small></header>
+<main>
+<section><b>12 places to work</b>
+<h1>Walk into your<br><i>wallpaper.</i></h1>
+<p>Start your day in orbit. When you need a break, click Walk In and look around. Press <kbd>Esc</kbd> to return to your desk.</p>
+<button type="button">▶ &nbsp; Play with sound</button></section>
+<figure><video controls muted playsinline loop poster="view.jpg" src="break.mp4" aria-label="Work Break — a walk in orbit and a change of scenery with Surprise Me"></video>
+<figcaption><span>Work Break</span><span>00:16 &nbsp; / &nbsp; Product demo</span></figcaption></figure>
+</main>
+<footer><span>Apple silicon · macOS 14 or later</span><span>Download coming soon</span></footer>
+<script>
+const clip=document.querySelector('video'),play=document.querySelector('button')
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)clip.play().catch(()=>{})
+play.onclick=()=>{clip.currentTime=0;clip.muted=false;clip.play();play.textContent='↻  Replay with sound'}
+</script>
 </html>
