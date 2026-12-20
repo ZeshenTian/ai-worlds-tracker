@@ -1,13 +1,5 @@
 const el = id => document.getElementById(id)
-const clip = document.querySelector('video'), play = document.querySelector('button')
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) clip.play().catch(()=>{})
-play.onclick = () => {
-  clip.currentTime=0
-  clip.muted=false
-  clip.play().catch(()=>{play.textContent='Try playing again'})
-  play.textContent='↻ Replay with sound'
-}
-
+const clip = document.querySelector('video')
 async function showRelease(c) {
   if (c.local && location.hostname !== '127.0.0.1') return
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.support) || !c.retention) return
