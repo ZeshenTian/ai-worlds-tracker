@@ -12,7 +12,7 @@ async function request(route,data={},token=''){
   return response
 }
 async function download(token){
-  const response=await request('download',{},token)
+  const response=await request('download',{version:c.version},token)
   const data=await response.arrayBuffer()
   const digest=await crypto.subtle.digest('SHA-256',data)
   if(data.byteLength!==c.bytes || hex(digest)!==c.sha256) throw Error()
