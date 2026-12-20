@@ -3,6 +3,7 @@ const clip = document.querySelector('video')
 ;(()=>{
 const c=window.releaseConfig || {}
 const box=el('release')
+el('getMac').onclick=()=>el('purchase').showModal()
 async function request(route,data={},token=''){
   const response=await fetch('/api/wfw/v1/'+route,{method:'POST',redirect:'error',
     headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},
@@ -30,7 +31,13 @@ async function start(){
   el('offer').append(' Contact support within 7 days of purchase to request a full refund. Your statutory rights are unaffected.')
   const offer=await request('offer').then(r=>r.json()).catch(()=>null)
   const price=offer?.status==='open' && [299,499].includes(offer.cents)?offer.cents:0
-  box.textContent=price===299?'$2.99 USD until '+new Date((offer.start+14*86400)*1000).toUTCString()+', then $4.99.':price?'$4.99 USD · One-time purchase.':'Launch price $2.99 USD, then $4.99. Purchases are not yet available.'
+  const launch=el('schedule').textContent
+  const deadline=price===299 ? new Date((offer.start+14*86400)*1000) : null
+  el('amount').textContent=price===499?'$4.99 USD':'$2.99 USD'
+  el('schedule').textContent=deadline?'Until '+deadline.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', then $4.99':price?'Pay once · All 12 places':launch
+  if(!price)el('amount').append(' · '+(offer?'Coming soon':'Sales unavailable'))
+  else if(!sessionStorage.wfw)el('getMac').textContent='Buy & download'
+  box.textContent=deadline?'$2.99 USD until '+deadline.toUTCString()+', then $4.99.':price?'$4.99 USD.':'$2.99 USD for the first 14 days after launch, then $4.99. '+(offer?'Sales haven’t started yet.':'Purchases are currently unavailable.')
   box.append(' Requires Apple silicon and macOS 14 or later.')
   if(!/Macintosh/.test(navigator.userAgent)||navigator.maxTouchPoints>0){
     box.append(' Open on a compatible Mac to download.')

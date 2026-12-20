@@ -7,9 +7,12 @@
 <meta name="description" content="Explore 12 places on your Mac. Walk into your wallpaper for a break, then press Esc to return to your desk.">
 <meta property="og:image" content="https://worldfeed.space/view.jpg">
 <link rel="stylesheet" href="portal.css">
-<header><strong>Work From Wallpaper</strong><small>Mac · One-time purchase</small>
+<header><strong>Work From Wallpaper</strong>
 <button id="watch" aria-label="Play Work Break with sound">▷ &nbsp; Watch demo</button>
-<a href="#get">Pricing ↓</a></header>
+<div id="get">
+<div id="pricing"><b id="amount">$2.99 USD</b><span id="schedule">First 14 days, then $4.99</span></div>
+<button id="getMac" aria-haspopup="dialog">Download for Mac</button>
+</div></header>
 <main>
 <section class="gallery" aria-label="Explore 12 places" aria-roledescription="carousel">
 <div id="intro" aria-hidden="true"><canvas width="700" height="700"></canvas>Work From Wallpaper</div>
@@ -25,9 +28,13 @@
 <button id="expand">▶ &nbsp; Play with sound</button></div>
 <button id="pause" aria-label="Pause motion">Ⅱ</button>
 </section>
-<section id="get"><h2>All 12 places for Mac</h2><div id="release" aria-live="polite">Launch price $2.99 USD, then $4.99. Purchases are not yet available.</div>
-<nav><a href="#install">Install</a><a href="#updates">Updates</a><a href="#help">Support</a></nav></section>
 </main>
+<dialog id="purchase" aria-labelledby="purchaseTitle">
+<button class="close">Close ×</button>
+<h2 id="purchaseTitle">Download for Mac</h2>
+<p>Pay once for all 12 places on two Macs. No subscription. Taxes are calculated at checkout.</p>
+<div id="release" aria-live="polite">Launch price $2.99 USD for the first 14 days, then $4.99. Sales haven’t started yet.</div>
+</dialog>
 <dialog id="viewer" aria-labelledby="place">
 <div id="pan"><img id="scene" alt=""></div>
 <span class="hint">← &nbsp; Swipe to look around &nbsp; →</span>
@@ -51,7 +58,7 @@
 <p id="retention">Hosting and support retention details will be posted before launch.</p></section>
 <section id="terms"><h2>Terms</h2><p>For personal use on compatible Macs. Please don’t redistribute the app or its artwork.</p><p id="offer">One payment covers two Macs and maintenance updates for this version. Activate online, then use offline for up to 30 days. Taxes are calculated at checkout.</p></section>
 </article>
-<footer><span>Apple silicon · macOS 14 or later</span><nav><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#help">Support</a></nav></footer>
+<footer><span>Apple silicon · macOS 14 or later</span><nav><a href="#install">Install</a><a href="#updates">Updates</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#help">Support</a></nav></footer>
 <script src="config.js"></script>
 <script src="page.js"></script>
 <script src="portal.js"></script>

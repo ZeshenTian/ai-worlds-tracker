@@ -6,11 +6,11 @@ button,header a,#download{font:inherit;font-size:15px;color:inherit;cursor:point
 button:hover,header a:hover{background:#ffffff30}
 :focus-visible{outline:3px solid #fdc2ee;outline-offset:3px}
 header,footer,nav,.bar,.tools,#dots,#get{display:flex;align-items:center;gap:16px}
-header,footer,#get{padding:22px var(--edge)}
+header,footer{padding:22px var(--edge)}
 strong,h1,h2,#place{font-weight:450;letter-spacing:-.045em}
 strong{font-size:clamp(20px,2vw,34px)}
 small{text-transform:uppercase;font-size:11px;letter-spacing:.05em}
-header small{border:1px solid;border-radius:32px;padding:5px 10px}
+
 #watch{margin-left:auto;border:0}
 header a,#download,#walk{background:#301e28;color:#ffc6ef;font-weight:550;border:0}
 #walk:hover,#download:hover,header a:hover{background:#59364d}
@@ -44,7 +44,7 @@ video{width:100%;height:100%;object-fit:contain}
 h1{font-size:clamp(36px,4vw,86px);line-height:1.04;margin:14px 0 28px;max-width:11em;text-wrap:balance}
 #expand{background:white;color:#111}
 #pause{position:absolute;bottom:20px;right:20px;width:44px;height:44px;padding:0}
-#get,footer{justify-content:space-between;flex-wrap:wrap;margin:36px 0}
+footer{justify-content:space-between;flex-wrap:wrap;margin:36px 0}
 #release,article,footer{color:#bababa;font-size:15px}
 #download{display:inline-block;margin-top:12px}
 article{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:0 var(--edge);overflow-wrap:anywhere}
@@ -68,8 +68,7 @@ article{grid-template-columns:1fr}
 #film{border-radius:20px;height:45svh;min-height:310px}
 .caption{justify-content:end;padding:25px 20px;background:linear-gradient(transparent,#000d)}
 h1{max-width:9em}
-#get{align-items:start;flex-direction:column}
-#get h2{margin:0}
+
 }
 @media(max-width:365px){strong{font-size:15px}header a{padding:9px}.tools button{padding:9px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#intro{display:none}}
@@ -92,3 +91,29 @@ h1{max-width:9em}
 #release input{font:inherit;max-width:100%;border:1px solid #555;border-radius:8px;background:#191919;color:white;padding:10px}
 #release [hidden]{display:none}
 #buy{background:#ffc6ef;color:#301e28;font-weight:600}
+
+#pricing{display:grid;text-align:right;line-height:1.35}
+#amount{font-size:17px;font-weight:600}
+#schedule{font-size:13px;color:#ccc}
+#getMac{background:#ffc6ef;color:#281624;border:0;font-weight:600;white-space:nowrap}
+#getMac:hover{background:#ffdef6}
+#purchase{width:min(480px,92vw);height:auto;max-height:90svh;padding:26px;background:#171517;border:1px solid #ffffff29;border-radius:22px}
+#purchase::backdrop{background:#000b;backdrop-filter:blur(8px)}
+#purchase .close{float:right;padding:7px 13px;font-size:13px}
+#purchase h2{margin:0 0 20px;font-size:24px}
+#purchase p{clear:both}
+#release{color:#ddd}
+footer nav{flex-wrap:wrap}
+@media(max-width:900px){
+ header{flex-wrap:wrap;row-gap:18px;padding-block:14px}
+ #get{width:100%;justify-content:space-between;gap:8px}
+ #pricing{text-align:left}
+ #amount{font-size:15px}
+ #schedule{font-size:12px}
+ #getMac{font-size:14px;padding:12px 15px}
+}
+@media(max-width:365px){
+ #getMac{font-size:12px;padding:11px}
+ #amount{font-size:13px}
+ #purchase .close{float:none;margin-bottom:12px}
+}
