@@ -110,7 +110,7 @@ function showView(next) {
   scene.src=src(current,view)
   scene.style.visibility='hidden'
   scene.alt=places[current][1]+' '+view.split('-')[1]+' preview'
-  el('place').textContent=places[current][1]+' · '+(current<3?'Free':'Full')
+  el('place').textContent=places[current][1]
   el('walk').textContent=view==='3-window'?'Back to desk':'Walk In ↗'
   el('light').textContent=view==='6-night'?'Day':'Night'
   scene.onload=()=>{

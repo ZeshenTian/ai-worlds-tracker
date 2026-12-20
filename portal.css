@@ -87,3 +87,8 @@ h1{max-width:9em}
 }
 #pan{touch-action:pan-y pinch-zoom}
 #scene{user-select:none;-webkit-user-drag:none}
+#release{max-width:min(100%,540px);overflow-wrap:anywhere}
+#release input,#release button,#release a{display:block;margin:12px 0}
+#release input{font:inherit;max-width:100%;border:1px solid #555;border-radius:8px;background:#191919;color:white;padding:10px}
+#release [hidden]{display:none}
+#buy{background:#ffc6ef;color:#301e28;font-weight:600}
