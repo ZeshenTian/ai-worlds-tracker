@@ -6,13 +6,10 @@
 <title>Work From Wallpaper — Walk into your Mac wallpaper</title>
 <meta name="description" content="Explore 12 places on your Mac. Walk into your wallpaper for a break, then press Esc to return to your desk.">
 <meta property="og:image" content="https://worldfeed.space/view.jpg">
-<link rel="stylesheet" href="portal.css">
+<link rel="stylesheet" href="portal.css?v=home1">
 <header><strong>Work From Wallpaper</strong>
-<button id="watch" aria-label="Play Work Break with sound">▷ &nbsp; Watch demo</button>
-<div id="get">
-<div id="pricing"><b id="amount">$2.99 USD</b><span id="schedule">First 14 days, then $4.99</span></div>
-<button id="getMac" aria-haspopup="dialog">Download for Mac</button>
-</div></header>
+<div id="get"><button id="getMac" aria-haspopup="dialog">Get for Mac</button></div>
+</header>
 <main>
 <section class="gallery" aria-label="Explore 12 places" aria-roledescription="carousel">
 <div id="intro" aria-hidden="true"><canvas width="700" height="700"></canvas>Work From Wallpaper</div>
@@ -33,7 +30,7 @@
 <button class="close">Close ×</button>
 <h2 id="purchaseTitle">Download for Mac</h2>
 <p>Pay once for all 12 places on two Macs. No subscription. Taxes are calculated at checkout.</p>
-<div id="release" aria-live="polite">Launch price $2.99 USD for the first 14 days, then $4.99. Sales haven’t started yet.</div>
+<div id="release" aria-live="polite">Checking availability…</div>
 </dialog>
 <dialog id="viewer" aria-labelledby="place">
 <div id="pan"><img id="scene" alt=""></div>
@@ -42,24 +39,35 @@
 <div class="tools"><button id="walk">Walk In ↗</button><button id="light">Night</button><button id="random">Surprise Me</button></div>
 </dialog>
 <dialog id="theater" aria-label="Work Break"><button class="close">Close ×</button></dialog>
-<article>
-<section id="install"><h2>Buy once for Mac</h2>
-<p>One purchase includes all 12 places, ambient sound, walks and Surprise Me. After checkout, return here to download. In the app, choose Activate &amp; Restore, then Restore by email using your purchase address.</p>
-<p>On an Apple silicon Mac with macOS 14 or later, open the disk image, drag Work From Wallpaper to Applications, then double-click it there. If macOS blocks it, stop and contact support.</p></section>
-<section><h2>Take a break</h2>
-<p>The web preview shows stills from each place. In the Mac app, choose a place and click Set as Wallpaper. Click the desk note or choose Walk In from the globe menu. Move with WASD, look with the mouse or arrows, toggle sound with M and return with Esc.</p>
-<p>No account or Accessibility access is required. With Accessibility enabled, you can also double-click an empty Finder desktop. Quit restores your desktop.</p></section>
-<section id="updates"><h2>Updates &amp; removal</h2>
-<p>Quit, use your purchase email to download the latest version here and replace the app in Applications. Settings stay on your Mac. There is no automatic launch at login.</p>
-<p>To uninstall, quit from the globe menu and move the app to Trash. Contact support to clear local preferences and any saved license.</p></section>
-<section id="help"><h2>Support</h2><p id="contact">Support contact will appear before downloads open.</p><p>Include your app and macOS versions and any support reference. Never send payment details or login codes.</p></section>
-<section id="privacy"><h2>Privacy</h2>
+<footer><nav aria-label="Help and policies">
+<button data-panel="faq" aria-haspopup="dialog">FAQ</button>
+<button data-panel="help" aria-haspopup="dialog">Support</button>
+<button data-panel="privacy" aria-haspopup="dialog">Privacy</button>
+<button data-panel="terms" aria-haspopup="dialog">Terms</button>
+</nav></footer>
+<dialog class="info" id="faq" aria-labelledby="faqTitle">
+<button class="close">Close ×</button><h2 id="faqTitle">FAQ</h2>
+<details><summary>What can I try on the website?</summary>
+<p>Choose a globe to preview a place. Try the window view, switch to night or pick Surprise Me. The previews use still images. In the Mac app you can walk around all 12 places and hear their ambient sounds.</p></details>
+<details id="install"><summary>How do I install and activate the app?</summary>
+<p>You’ll need an Apple silicon Mac running macOS 14 or later. After checkout, return to this page to download. Open the disk image, drag Work From Wallpaper to Applications and open it there. If macOS blocks it, contact support.</p>
+<p>Choose Activate &amp; Restore, then Restore by email. Use the email address from checkout.</p></details>
+<details><summary>How do I walk into my wallpaper?</summary>
+<p>Choose a place and click Set as Wallpaper. Click the desk note or choose Walk In from the globe menu. Move with WASD, look around with the mouse or arrow keys, toggle sound with M and return with Esc.</p>
+<p>Accessibility access is optional. Enable it to enter by double-clicking an empty part of your Finder desktop. Quitting the app restores your desktop.</p></details>
+<details><summary>Can my wallpaper open when I log in?</summary>
+<p>Yes. Choose Open at Login when you first set a wallpaper. You can turn it on or off anytime in the globe menu.</p></details>
+<details id="updates"><summary>How do I download again or update?</summary>
+<p>Quit the app. Choose Get for Mac on this page, enter your purchase email under Already paid? and request a code. Verify the code to download the latest version. Replace the app in Applications. Your settings stay on your Mac.</p></details>
+<details><summary>How do I uninstall the app?</summary>
+<p>Quit from the globe menu and move the app to Trash. Contact support to clear local preferences and any saved license.</p></details>
+</dialog>
+<dialog class="info" id="help" aria-labelledby="helpTitle"><button class="close">Close ×</button><h2 id="helpTitle">Support</h2><p id="contact">zeshentian1@gmail.com</p><p>Include your app and macOS versions and any support reference. Never send payment details or login codes.</p></dialog>
+<dialog class="info" id="privacy" aria-labelledby="privacyTitle"><button class="close">Close ×</button><h2 id="privacyTitle">Privacy</h2>
 <p>This page requests the film, scene previews, cover and site files from the host. Cloudflare collects page views and performance measurements. This site has no ads. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>. The update link opens this page in your browser. Scenes run locally. The optional Finder check runs locally. Settings are stored until cleared.</p>
-<p id="retention">Hosting and support retention details will be posted before launch.</p></section>
-<section id="terms"><h2>Terms</h2><p>For personal use on compatible Macs. Please don’t redistribute the app or its artwork.</p><p id="offer">One payment covers two Macs and maintenance updates for this version. Activate online, then use offline for up to 30 days. Taxes are calculated at checkout.</p></section>
-</article>
-<footer><span>Apple silicon · macOS 14 or later</span><nav><a href="#install">Install</a><a href="#updates">Updates</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#help">Support</a></nav></footer>
+<p id="retention"></p></dialog>
+<dialog class="info" id="terms" aria-labelledby="termsTitle"><button class="close">Close ×</button><h2 id="termsTitle">Terms</h2><p>For personal use on compatible Macs. Please don’t redistribute the app or its artwork.</p><p id="offer">One payment covers two Macs and maintenance updates for this version. Activate online, then use offline for up to 30 days. Taxes are calculated at checkout.</p></dialog>
 <script src="config.js?v=093"></script>
-<script src="page.js?v=093"></script>
-<script src="portal.js"></script>
+<script src="page.js?v=home1"></script>
+<script src="portal.js?v=home1"></script>
 </html>

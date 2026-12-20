@@ -25,19 +25,15 @@ async function download(token){
 const hex=data=>Array.from(new Uint8Array(data),x=>x.toString(16).padStart(2,'0')).join('')
 async function start(){
   if(c.mode!=='sale'||!c.notarized||location.protocol!=='https:'||!c.support||!c.retention||
-     !c.version||!c.bytes||!/^[a-f0-9]{64}$/.test(c.sha256))return
+     !c.version||!c.bytes||!/^[a-f0-9]{64}$/.test(c.sha256)){box.textContent='Downloads are unavailable. Please contact support.';return}
   el('contact').textContent=c.support
   el('retention').textContent=c.retention+' Creem processes payments. We use an email identifier, order status and device IDs for activation and recovery. Contact support to request deletion.'
   el('offer').append(' Contact support within 7 days of purchase to request a full refund. Your statutory rights are unaffected.')
   const offer=await request('offer').then(r=>r.json()).catch(()=>null)
   const price=offer?.status==='open' && [299,499].includes(offer.cents)?offer.cents:0
-  const launch=el('schedule').textContent
   const deadline=price===299 ? new Date((offer.start+14*86400)*1000) : null
-  el('amount').textContent=price===499?'$4.99 USD':'$2.99 USD'
-  el('schedule').textContent=deadline?'Until '+deadline.toLocaleDateString('en-US',{month:'short',day:'numeric'})+', then $4.99':price?'Pay once · All 12 places':launch
-  if(!price)el('amount').append(' · '+(offer?'Coming soon':'Sales unavailable'))
-  else if(!sessionStorage.wfw)el('getMac').textContent='Buy & download'
-  box.textContent=deadline?'$2.99 USD until '+deadline.toUTCString()+', then $4.99.':price?'$4.99 USD.':'$2.99 USD for the first 14 days after launch, then $4.99. '+(offer?'Sales haven’t started yet.':'Purchases are currently unavailable.')
+  el('getMac').textContent=sessionStorage.wfw?'Download for Mac':price?'Get for Mac · $'+(price/100).toFixed(2):'Get for Mac'
+  box.textContent=deadline?'$2.99 USD until '+deadline.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})+', then $4.99.':price?'$4.99 USD.':'$2.99 USD for the first 14 days after launch, then $4.99. '+(offer?'Sales haven’t started yet.':'Purchases are currently unavailable.')
   box.append(' Requires Apple silicon and macOS 14 or later.')
   if(!/Macintosh/.test(navigator.userAgent)||navigator.maxTouchPoints>0){
     box.append(' Open on a compatible Mac to download.')
@@ -73,6 +69,7 @@ async function start(){
       if(order.status!=='pending'||new URL(order.checkout).origin!=='https://www.creem.io')throw Error()
       const previous=sessionStorage.wfw
       sessionStorage.wfw=session
+      el('getMac').textContent='Download for Mac'
       buy.hidden=true
       buy.style.display='none'
       if(!previous)pending()

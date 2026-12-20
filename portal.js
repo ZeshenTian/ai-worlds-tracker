@@ -86,7 +86,7 @@ matchMedia('(max-width:800px)').addEventListener('change',()=>{if(!viewer.open) 
 document.querySelector('.prev').onclick=()=>select(current-1)
 document.querySelector('.next').onclick=()=>select(current+1)
 document.addEventListener('keydown',e=>{
-  if(theater.open || !['ArrowLeft','ArrowRight'].includes(e.key)) return
+  if(document.querySelector('dialog[open]:not(#viewer)') || !['ArrowLeft','ArrowRight'].includes(e.key)) return
   e.preventDefault()
   const focused=track.contains(document.activeElement)
   select(current+(e.key==='ArrowRight'?1:-1))
@@ -146,7 +146,7 @@ function updatePause(){
   el('pause').setAttribute('aria-label',paused?'Play preview':'Pause preview')
 }
 el('pause').onclick=()=>{paused=!paused;syncFilm()}
-el('watch').onclick=el('expand').onclick=()=>{
+el('expand').onclick=()=>{
   theater.append(clip)
   theater.showModal()
   clip.controls=true
@@ -176,3 +176,22 @@ panorama.onpointermove=e=>{
     panorama.scrollLeft=drag.left+drag.x-e.clientX
 }
 panorama.onlostpointercapture=()=>{drag=null}
+
+document.querySelectorAll('[data-panel]').forEach(button=>{
+  button.onclick=()=>el(button.dataset.panel).showModal()
+})
+function openHelpLink(){
+  const id=location.hash.slice(1)
+  if(!['install','updates','faq','privacy','terms','help'].includes(id))return
+  const target=el(id)
+  const panel=target.closest('dialog')
+  if(!panel.open)panel.showModal()
+  if(target.tagName==='DETAILS'){
+    target.open=true
+    target.querySelector('summary').focus()
+    target.scrollIntoView({block:'nearest'})
+  }
+  history.replaceState(null,'',location.pathname+location.search)
+}
+window.addEventListener('hashchange',openHelpLink)
+openHelpLink()

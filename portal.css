@@ -11,7 +11,6 @@ strong,h1,h2,#place{font-weight:450;letter-spacing:-.045em}
 strong{font-size:clamp(20px,2vw,34px)}
 small{text-transform:uppercase;font-size:11px;letter-spacing:.05em}
 
-#watch{margin-left:auto;border:0}
 header a,#download,#walk{background:#301e28;color:#ffc6ef;font-weight:550;border:0}
 #walk:hover,#download:hover,header a:hover{background:#59364d}
 .gallery{--size:min(37vw,52svh,670px);position:relative;isolation:isolate}
@@ -44,11 +43,8 @@ video{width:100%;height:100%;object-fit:contain}
 h1{font-size:clamp(36px,4vw,86px);line-height:1.04;margin:14px 0 28px;max-width:11em;text-wrap:balance}
 #expand{background:white;color:#111}
 #pause{position:absolute;bottom:20px;right:20px;width:44px;height:44px;padding:0}
-footer{justify-content:space-between;flex-wrap:wrap;margin:36px 0}
-#release,article,footer{color:#bababa;font-size:15px}
+#release,footer{color:#bababa;font-size:15px}
 #download{display:inline-block;margin-top:12px}
-article{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:0 var(--edge);overflow-wrap:anywhere}
-article section{border-top:1px solid #333}
 h2{font-size:27px;color:white}
 dialog{margin:auto;padding:0;border:0;color:white;width:100%;height:100%;max-width:none;max-height:none;background:#000}
 dialog::backdrop{background:black}
@@ -59,12 +55,10 @@ dialog::backdrop{background:black}
 .tools{top:auto;bottom:6%;left:var(--edge);justify-content:center;gap:8px}
 @media(max-width:800px){
 .gallery{--size:min(71vw,50svh)}
-header small{display:none}#watch{font-size:0;padding:0;width:32px;height:32px}#watch:after{content:"▷";font-size:21px}
 header{justify-content:space-between;gap:6px}
 header a,.tools button,.close{font-size:13px;padding:10px 13px}
 .arrow{width:36px;height:36px}
 .label small{font-size:9px}
-article{grid-template-columns:1fr}
 #film{border-radius:20px;height:45svh;min-height:310px}
 .caption{justify-content:end;padding:25px 20px;background:linear-gradient(transparent,#000d)}
 h1{max-width:9em}
@@ -92,28 +86,33 @@ h1{max-width:9em}
 #release [hidden]{display:none}
 #buy{background:#ffc6ef;color:#301e28;font-weight:600}
 
-#pricing{display:grid;text-align:right;line-height:1.35}
-#amount{font-size:17px;font-weight:600}
-#schedule{font-size:13px;color:#ccc}
 #getMac{background:#ffc6ef;color:#281624;border:0;font-weight:600;white-space:nowrap}
 #getMac:hover{background:#ffdef6}
-#purchase{width:min(480px,92vw);height:auto;max-height:90svh;padding:26px;background:#171517;border:1px solid #ffffff29;border-radius:22px}
-#purchase::backdrop{background:#000b;backdrop-filter:blur(8px)}
-#purchase .close{float:right;padding:7px 13px;font-size:13px}
-#purchase h2{margin:0 0 20px;font-size:24px}
-#purchase p{clear:both}
+:is(#purchase,.info){width:min(480px,92vw);height:fit-content;max-height:90svh;padding:26px;background:#171517;border:1px solid #ffffff29;border-radius:22px}
+:is(#purchase,.info)::backdrop{background:#000b;backdrop-filter:blur(8px)}
+:is(#purchase,.info) .close{float:right;padding:7px 13px;font-size:13px}
+:is(#purchase,.info) h2{margin:0 0 20px;font-size:24px}
+:is(#purchase,.info) p{clear:both}
 #release{color:#ddd}
-footer nav{flex-wrap:wrap}
 @media(max-width:900px){
- header{flex-wrap:wrap;row-gap:18px;padding-block:14px}
- #get{width:100%;justify-content:space-between;gap:8px}
- #pricing{text-align:left}
- #amount{font-size:15px}
- #schedule{font-size:12px}
  #getMac{font-size:14px;padding:12px 15px}
 }
 @media(max-width:365px){
  #getMac{font-size:12px;padding:11px}
- #amount{font-size:13px}
- #purchase .close{float:none;margin-bottom:12px}
+ :is(#purchase,.info) .close{float:none;margin-bottom:12px}
 }
+header{justify-content:space-between}
+footer{justify-content:center;padding-block:32px}
+footer nav{gap:clamp(12px,3vw,40px);flex-wrap:wrap;justify-content:center}
+footer button{padding:12px 0;background:none;border:0;color:inherit;backdrop-filter:none}
+footer button:hover{background:none;color:white;text-decoration:underline;text-underline-offset:4px}
+dialog.info{width:min(560px,92vw);overflow-wrap:anywhere}
+.info p{font-size:15px;line-height:1.55;color:#ccc}
+.info details{border-top:1px solid #ffffff26}
+.info summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;cursor:pointer;list-style:none}
+.info summary::-webkit-details-marker{display:none}
+.info summary::after{content:'+';color:#bbb;font-size:20px}
+.info details[open] summary::after{content:'−'}
+.info details p{margin:0 0 16px}
+@media(max-width:900px){header{padding-block:14px}header strong{line-height:1.1;font-size:clamp(15px,4.4vw,20px)}}
+@media(max-width:420px){footer button{font-size:14px}dialog.info{padding:20px}}
